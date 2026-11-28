@@ -12,6 +12,7 @@ const LEVELS: Array[String] = [
 	"res://levels/level_04.tscn",
 	"res://levels/level_05.tscn",
 	"res://levels/level_06.tscn",
+	"res://levels/level_07.tscn",
 ]
 
 ## Keyboard controls, registered at startup so they're easy to read and change.

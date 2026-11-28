@@ -1,7 +1,7 @@
 class_name Player
 extends CharacterBody2D
-## The character you control. Every physics tick it saves a snapshot into
-## `history`, which the Echo replays with a delay.
+## The character you control. Every physics tick it saves a snapshot (position
+## and flags) into `history`, which the Echo replays with a delay.
 
 @export var speed := 300.0
 @export var jump_velocity := -620.0
@@ -16,49 +16,67 @@ var history: Array[Dictionary] = []
 var facing := 1
 ## Set by MirrorPickup. While true, the echo replays your moves reflected left/right.
 var mirrored := false
+## Set by GravityPickup. Flips gravity for the player only; you fall to the ceiling.
+var gravity_flipped := false:
+	set(v):
+		gravity_flipped = v
+		up_direction = Vector2.DOWN if v else Vector2.UP
+		_update_pivot()
 
-var _coyote := 0.0
-var _jump_buffer := 0.0
+var _mover: Mover
+var _inputs: Dictionary = Mover.NO_INPUT
+
+var _sprite: AnimatedSprite2D
+
+## Pivot at the body centre; its scale flips the sprite to face left / upside down.
+@onready var visual: Node2D = $Visual
 
 
 func _ready() -> void:
+	_mover = Mover.new(self)
+	_sprite = CharacterSprites.make_sprite(visual, CharacterSprites.PLAYER_ROW)
 	_record()  # the echo always has at least one frame to show
 
 
 func _physics_process(delta: float) -> void:
-	_move(delta)
+	_inputs = {
+		"dir": Input.get_axis("move_left", "move_right"),
+		"jump_just": Input.is_action_just_pressed("jump"),
+		"jump_held": Input.is_action_pressed("jump"),
+		"jump_released": Input.is_action_just_released("jump"),
+	}
+	_mover.step(self, _inputs, -1.0 if gravity_flipped else 1.0, delta)
+	if _inputs["dir"] != 0.0:
+		facing = 1 if _inputs["dir"] > 0.0 else -1
+	_animate()
 	_record()
 
 
-func _move(delta: float) -> void:
-	if is_on_floor():
-		_coyote = coyote_time
+func _animate() -> void:
+	if not is_on_floor():
+		CharacterSprites.set_anim(_sprite, "jump")
+	elif absf(velocity.x) > 1.0:
+		CharacterSprites.set_anim(_sprite, "walk")
 	else:
-		velocity.y += gravity * delta
-		_coyote -= delta
+		CharacterSprites.set_anim(_sprite, "idle")
+	_update_pivot()
 
-	_jump_buffer -= delta
-	if Input.is_action_just_pressed("jump"):
-		_jump_buffer = jump_buffer_time
-	# Holding jump re-jumps as soon as you land.
-	var wants_jump := _jump_buffer > 0.0 or Input.is_action_pressed("jump")
-	if wants_jump and _coyote > 0.0:
-		velocity.y = jump_velocity
-		_jump_buffer = 0.0
-		_coyote = 0.0
-	if Input.is_action_just_released("jump") and velocity.y < 0.0:
-		velocity.y *= 0.5  # let go early for a shorter hop
 
-	var dir := Input.get_axis("move_left", "move_right")
-	velocity.x = dir * speed
-	if dir != 0.0:
-		facing = 1 if dir > 0.0 else -1
-	move_and_slide()
+func _update_pivot() -> void:
+	if visual:
+		visual.scale = Vector2(facing, -1.0 if gravity_flipped else 1.0)
 
 
 func _record() -> void:
 	# Add fields here (animation name, frame, etc.) and read them in echo.gd.
-	history.push_back({"pos": global_position, "facing": facing, "mirrored": mirrored})
+	history.push_back({
+		"pos": global_position,
+		"facing": facing,
+		"mirrored": mirrored,
+		"flipped": gravity_flipped,
+		"anim": _sprite.animation,
+		"frame": _sprite.frame,
+	})
 	var max_frames := int(GameState.MAX_ECHO_DELAY * Engine.physics_ticks_per_second) + 1
 	while history.size() > max_frames:
 		history.pop_front()

@@ -36,6 +36,10 @@ size = Vector2(40, 720)
 position = Vector2(1300, 360)
 size = Vector2(40, 720)
 
+[node name="TopLedge" parent="Geometry" instance=ExtResource("block")]
+position = Vector2(920, 212)
+size = Vector2(320, 24)
+
 [node name="PitPlate" parent="." instance=ExtResource("plate")]
 position = Vector2(220, 672)
 
@@ -48,6 +52,7 @@ solid_when_pressed = true
 
 [node name="LiftPlate" parent="." instance=ExtResource("plate")]
 position = Vector2(900, 672)
+colour = Color(0.85, 0.85, 0.9, 1)
 
 [node name="Elevator" parent="." node_paths=PackedStringArray("plate") instance=ExtResource("elevator")]
 position = Vector2(1150, 688)
@@ -56,8 +61,18 @@ travel = 480.0
 speed = 200.0
 return_speed = 500.0
 
+[node name="WallPlate" parent="." instance=ExtResource("plate")]
+position = Vector2(1000, 672)
+colour = Color(0.31, 0.82, 0.48, 1)
+
+[node name="ExitWall" parent="." node_paths=PackedStringArray("plate") instance=ExtResource("gate")]
+position = Vector2(976, 100)
+size = Vector2(32, 200)
+color = Color(0.31, 0.82, 0.48, 1)
+plate = NodePath("../WallPlate")
+
 [node name="Exit" parent="." instance=ExtResource("exit")]
-position = Vector2(1150, 160)
+position = Vector2(820, 160)
 
 [node name="Player" parent="." instance=ExtResource("player")]
 position = Vector2(100, 656)

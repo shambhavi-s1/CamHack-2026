@@ -1,26 +1,19 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b22uoky8i0si4"]
 
-[ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
+[ext_resource type="Script" uid="uid://cdqcv8eqb1q6k" path="res://scripts/player.gd" id="1_player"]
 
 [sub_resource type="RectangleShape2D" id="shape"]
 size = Vector2(32, 48)
 
-[node name="Player" type="CharacterBody2D"]
+[node name="Player" type="CharacterBody2D" unique_id=1050718970]
 collision_layer = 2
-collision_mask = 1
 script = ExtResource("1_player")
 
-[node name="Shape" type="CollisionShape2D" parent="."]
+[node name="Shape" type="CollisionShape2D" parent="." unique_id=262889807]
 shape = SubResource("shape")
 
-[node name="Visual" type="ColorRect" parent="."]
-offset_left = -16.0
-offset_top = -24.0
-offset_right = 16.0
-offset_bottom = 24.0
-mouse_filter = 2
-color = Color(0.95, 0.69, 0.2, 1)
+[node name="Visual" type="Node2D" parent="." unique_id=70005019]
 
-[node name="Camera" type="Camera2D" parent="."]
+[node name="Camera" type="Camera2D" parent="." unique_id=1249199147]
 position_smoothing_enabled = true
 position_smoothing_speed = 8.0

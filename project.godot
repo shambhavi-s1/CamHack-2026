@@ -12,12 +12,13 @@ config_version=5
 
 config/name="Out of Sync"
 config/description="A puzzle platformer where your echo replays your moves a few seconds late."
-run/main_scene="res://levels/level_01.tscn"
+run/main_scene="res://scenes/ui/intro.tscn"
 config/features=PackedStringArray("4.7")
 
 [autoload]
 
 GameState="*res://scripts/game_state.gd"
+Rain="*res://scripts/rain.gd"
 
 [display]
 

@@ -6,6 +6,7 @@ extends Block
 ## A faint dashed line shows where it goes.
 
 @export var plate: PressurePlate
+## Pixels to move up while pressed. Negative moves down (a lift for a flipped player).
 @export var travel := 400.0:
 	set(v):
 		travel = v
@@ -18,6 +19,8 @@ extends Block
 ## Follower mode: copies this elevator's height `echo delay` seconds late, so
 ## the echo has something to ride on its side. Set `echo_only` too.
 @export var mirror_of: Elevator
+## Follower mode only: move the opposite way (for the echo's side of a gravity flip).
+@export var follow_inverted := false
 
 var _start_y := 0.0
 var _pressed := false
@@ -58,7 +61,8 @@ func _follow() -> void:
 	while _followed.size() > frames + 1:
 		_followed.pop_front()
 	# Until there's `delay` of history, the followed elevator hadn't moved yet.
-	position.y = _start_y + (_followed[0] if _followed.size() > frames else 0.0)
+	var offset := _followed[0] if _followed.size() > frames else 0.0
+	position.y = _start_y + (-offset if follow_inverted else offset)
 
 
 func _draw() -> void:

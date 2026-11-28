@@ -1,8 +1,13 @@
 class_name PressurePlate
 extends Trigger
 ## Pressed while the player or echo stands on it. Gates listen to `changed`.
+## Give a plate and the blocks it controls the same `colour` so players can
+## tell which pad does what.
 
 signal changed(pressed: bool)
+
+## Colour of the pad. Leave transparent to colour by who can press it.
+@export var colour := Color(0, 0, 0, 0)
 
 var pressed := false
 
@@ -22,5 +27,6 @@ func _physics_process(_delta: float) -> void:
 
 
 func _update_visual() -> void:
-	visual.color = who_colour().darkened(0.0 if pressed else 0.45)
+	var base := colour if colour.a > 0.0 else who_colour()
+	visual.color = base.darkened(0.0 if pressed else 0.45)
 	visual.scale.y = 0.5 if pressed else 1.0

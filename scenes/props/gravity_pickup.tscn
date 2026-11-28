@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/gravity_pickup.gd" id="1_gravity"]
+
+[node name="GravityPickup" type="Area2D"]
+script = ExtResource("1_gravity")
