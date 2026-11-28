@@ -1,7 +1,6 @@
 class_name Trigger
 extends Area2D
-## Base for anything the player and/or echo can touch: plates, doors,
-## pickups, portals. Detects the player (layer 2) and echo (layer 3).
+## Base for anything the player and/or echo can touch: plates and doors. Detects the player (layer 2) and echo (layer 3).
 
 enum Who { ANYONE, PLAYER_ONLY, ECHO_ONLY }
 

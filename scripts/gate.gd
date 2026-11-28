@@ -1,11 +1,12 @@
 @tool
 class_name Gate
 extends Block
-## A wall that opens while its pressure plate is pressed.
+## A block linked to a pressure plate.
+## Default: a wall that disappears while the plate is pressed.
+## With `solid_when_pressed` on: a platform that only exists while pressed.
 
 @export var plate: PressurePlate
-## Turn on for a gate that's open by default and closes when the plate is pressed.
-@export var inverted := false
+@export var solid_when_pressed := false
 
 
 func _ready() -> void:
@@ -18,4 +19,4 @@ func _ready() -> void:
 
 
 func _on_plate_changed(pressed: bool) -> void:
-	set_solid(not (pressed != inverted))
+	set_solid(pressed == solid_when_pressed)

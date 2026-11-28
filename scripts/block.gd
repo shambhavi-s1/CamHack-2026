@@ -12,8 +12,13 @@ extends StaticBody2D
 	set(v):
 		color = v
 		_refresh()
-## When on, the block takes the selected college's ground colour at runtime.
-@export var use_college_colour := true
+
+## Echo-only: drawn translucent and not solid. Use these on the echo's side so
+## it has something to stand on without giving the player a new route.
+@export var echo_only := false:
+	set(v):
+		echo_only = v
+		_refresh()
 
 var _shape: CollisionShape2D
 var _rect: ColorRect
@@ -29,8 +34,9 @@ func _ready() -> void:
 	_rect = ColorRect.new()
 	_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_rect)
-	if use_college_colour and not Engine.is_editor_hint():
-		color = GameState.college()["ground"]
+	if echo_only:
+		collision_layer = 0
+		_shape.disabled = true
 	_refresh()
 
 
@@ -41,6 +47,7 @@ func _refresh() -> void:
 	_rect.size = size
 	_rect.position = -size / 2.0
 	_rect.color = color
+	_rect.modulate.a = 0.35 if echo_only else 1.0
 
 
 func set_solid(solid: bool) -> void:

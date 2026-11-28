@@ -1,72 +1,47 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://d1u1fk4c03c1c"]
 
-[ext_resource type="Script" path="res://scripts/level.gd" id="level"]
-[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
-[ext_resource type="PackedScene" path="res://scenes/echo.tscn" id="echo"]
 [ext_resource type="PackedScene" path="res://scenes/props/block.tscn" id="block"]
-[ext_resource type="PackedScene" path="res://scenes/props/gate.tscn" id="gate"]
-[ext_resource type="PackedScene" path="res://scenes/props/pressure_plate.tscn" id="plate"]
+[ext_resource type="PackedScene" path="res://scenes/echo.tscn" id="echo"]
 [ext_resource type="PackedScene" path="res://scenes/props/exit_door.tscn" id="exit"]
-[ext_resource type="PackedScene" path="res://scenes/props/pickup.tscn" id="pickup"]
-[ext_resource type="PackedScene" path="res://scenes/props/portal.tscn" id="portal"]
+[ext_resource type="PackedScene" path="res://scenes/props/gate.tscn" id="gate"]
+[ext_resource type="Script" uid="uid://bfvr65g7okmo5" path="res://scripts/level.gd" id="level"]
+[ext_resource type="PackedScene" path="res://scenes/props/pressure_plate.tscn" id="plate"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
 
-[node name="Level03" type="Node2D"]
+[node name="Level03" type="Node2D" unique_id=268871897]
 script = ExtResource("level")
-title = "3 · Through the looking glass"
-hint = "Pick up the mirror and your echo moves on the far side of the wall, flipped. Portals take a second to carry you, and your echo makes the same trip."
-start_delay = 3.0
-mirror_axis_x = 640.0
 
-[node name="Geometry" type="Node2D" parent="."]
+[node name="Geometry" type="Node2D" parent="." unique_id=1106509077]
 
-[node name="Floor" parent="Geometry" instance=ExtResource("block")]
+[node name="Floor" parent="Geometry" unique_id=1083279425 instance=ExtResource("block")]
 position = Vector2(640, 700)
+collision_mask = 0
 size = Vector2(1280, 40)
 
-[node name="WallLeft" parent="Geometry" instance=ExtResource("block")]
+[node name="WallLeft" parent="Geometry" unique_id=1080094359 instance=ExtResource("block")]
 position = Vector2(-20, 360)
+collision_mask = 0
 size = Vector2(40, 720)
 
-[node name="WallRight" parent="Geometry" instance=ExtResource("block")]
+[node name="WallRight" parent="Geometry" unique_id=321803810 instance=ExtResource("block")]
 position = Vector2(1300, 360)
+collision_mask = 0
 size = Vector2(40, 720)
 
-[node name="MiddleWall" parent="Geometry" instance=ExtResource("block")]
-position = Vector2(640, 340)
+[node name="Plate" parent="." unique_id=1764727305 instance=ExtResource("plate")]
+position = Vector2(360, 672)
+
+[node name="Gate" parent="." unique_id=224723263 node_paths=PackedStringArray("plate") instance=ExtResource("gate")]
+position = Vector2(760, 340)
+collision_mask = 0
+plate = NodePath("../Plate")
 size = Vector2(32, 680)
 
-[node name="HighLedge" parent="Geometry" instance=ExtResource("block")]
-position = Vector2(150, 300)
-size = Vector2(260, 24)
+[node name="Exit" parent="." unique_id=641424312 instance=ExtResource("exit")]
+position = Vector2(1180, 640)
 
-[node name="Mirror" parent="." instance=ExtResource("pickup")]
-position = Vector2(300, 650)
-activated_by = 1
-effect = 2
+[node name="Player" parent="." unique_id=821544643 instance=ExtResource("player")]
+position = Vector2(100, 656)
 
-[node name="Portal" parent="." node_paths=PackedStringArray("exit") instance=ExtResource("portal")]
-position = Vector2(520, 640)
-exit = NodePath("../PortalExit")
-transit_time = 1.0
-
-[node name="PortalExit" type="Marker2D" parent="."]
-position = Vector2(150, 250)
-
-[node name="Exit" parent="." instance=ExtResource("exit")]
-position = Vector2(150, 248)
-
-[node name="EchoExit" parent="." instance=ExtResource("exit")]
-position = Vector2(1000, 640)
-activated_by = 2
-
-[node name="Memory" parent="." instance=ExtResource("pickup")]
-position = Vector2(900, 540)
-activated_by = 2
-effect = 4
-piece_id = "l3_photo"
-
-[node name="Player" parent="." instance=ExtResource("player")]
-position = Vector2(100, 640)
-
-[node name="Echo" parent="." node_paths=PackedStringArray("player") instance=ExtResource("echo")]
+[node name="Echo" parent="." unique_id=4801345 node_paths=PackedStringArray("player") instance=ExtResource("echo")]
 player = NodePath("../Player")

@@ -1,27 +1,40 @@
 class_name Level
 extends Node2D
 ## Root script for every level. Needs child nodes named "Player" and "Echo".
-## Adds the college background and HUD, and checks whether the exits are filled.
+## Adds the background, delay bar and camera limits, and finishes the level
+## when every ExitDoor is occupied.
 
-@export var title := "Untitled level"
-@export_multiline var hint := ""
-## Echo delay (seconds) at the start of this level.
-@export var start_delay := 2.0
-@export var mirror_axis_x := 640.0
-## Falling below this restarts the level.
-@export var kill_y := 1000.0
+## How many seconds the echo lags behind the player in this level.
+@export var echo_delay := 2.0
+## Width of the level in pixels. The camera scrolls if it's wider than 1280.
+@export var level_width := 1280
+## Height of the level in pixels (y runs 0 at the top to this at the bottom).
+## The camera scrolls vertically if it's taller than 720.
+@export var level_height := 720
+@export var background := Color("1c2233")
 
 var _done := false
-var _status: Label
-var _banner: Label
+var _fade: ColorRect
 
 @onready var player: Player = $Player
 @onready var echo: Echo = $Echo
 
 
 func _ready() -> void:
-	echo.delay = start_delay
-	echo.mirror_axis_x = mirror_axis_x
+	# Keeps the order right when a level is launched directly with F6.
+	var idx := GameState.LEVELS.find(scene_file_path)
+	if idx >= 0:
+		GameState.level_index = idx
+	echo.delay = echo_delay
+	echo.mirror_axis_x = level_width / 2.0
+
+	var cam: Camera2D = player.get_node("Camera")
+	cam.limit_left = 0
+	cam.limit_top = 0
+	cam.limit_right = level_width
+	cam.limit_bottom = level_height
+	cam.reset_smoothing()
+
 	_build_background()
 	_build_hud()
 
@@ -29,17 +42,12 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("reset"):
 		get_tree().reload_current_scene()
-	elif event.is_action_pressed("ui_cancel"):
-		get_tree().change_scene_to_file(GameState.MENU_SCENE)
 
 
 func _physics_process(_delta: float) -> void:
-	if player.global_position.y > kill_y:
+	if player.global_position.y > level_height + 80:  # fell off
 		get_tree().reload_current_scene()
 		return
-	_status.text = "%s     echo delay %.1fs%s     memories %d/%d     [R] restart  [Esc] menu" % [
-		title, echo.delay, "  (mirrored)" if echo.mirror else "",
-		GameState.pieces.size(), GameState.PIECES.size()]
 	if not _done and _all_exits_filled():
 		_complete()
 
@@ -57,8 +65,9 @@ func _all_exits_filled() -> bool:
 func _complete() -> void:
 	_done = true
 	player.set_physics_process(false)
-	_banner.text = "In sync!"
-	await get_tree().create_timer(1.2).timeout
+	var tween := create_tween()
+	tween.tween_property(_fade, "color:a", 1.0, 0.6)
+	await tween.finished
 	GameState.next_level()
 
 
@@ -66,24 +75,8 @@ func _build_background() -> void:
 	var layer := CanvasLayer.new()
 	layer.layer = -10
 	add_child(layer)
-	var c := GameState.college()
-	var path := "res://art/backgrounds/%s.png" % GameState.college_id
-	var tex: Texture2D
-	if ResourceLoader.exists(path):
-		tex = load(path)
-	else:
-		var g := Gradient.new()
-		g.set_color(0, c["sky_top"])
-		g.set_color(1, c["sky_bottom"])
-		var gt := GradientTexture2D.new()
-		gt.gradient = g
-		gt.fill_from = Vector2(0, 0)
-		gt.fill_to = Vector2(0, 1)
-		tex = gt
-	var rect := TextureRect.new()
-	rect.texture = tex
-	rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	rect.stretch_mode = TextureRect.STRETCH_SCALE
+	var rect := ColorRect.new()
+	rect.color = background
 	rect.set_anchors_preset(Control.PRESET_FULL_RECT)
 	layer.add_child(rect)
 
@@ -93,25 +86,13 @@ func _build_hud() -> void:
 	layer.layer = 10
 	add_child(layer)
 
-	_status = Label.new()
-	_status.position = Vector2(16, 10)
-	_status.add_theme_font_size_override("font_size", 18)
-	layer.add_child(_status)
+	var bar := DelayBar.new()
+	bar.echo = echo
+	bar.position = Vector2(24, 24)
+	layer.add_child(bar)
 
-	var hint_label := Label.new()
-	hint_label.text = hint
-	hint_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	hint_label.position = Vector2(16, 40)
-	hint_label.size = Vector2(900, 60)
-	hint_label.modulate.a = 0.8
-	layer.add_child(hint_label)
-
-	_banner = Label.new()
-	_banner.set_anchors_preset(Control.PRESET_CENTER)
-	_banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_banner.add_theme_font_size_override("font_size", 64)
-	_banner.add_theme_constant_override("outline_size", 12)
-	_banner.add_theme_color_override("font_outline_color", Color.BLACK)
-	_banner.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	_banner.grow_vertical = Control.GROW_DIRECTION_BOTH
-	layer.add_child(_banner)
+	_fade = ColorRect.new()
+	_fade.color = Color(1, 1, 1, 0)
+	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(_fade)

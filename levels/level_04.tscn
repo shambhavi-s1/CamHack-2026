@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://5yoq6v44ssst"]
+
+[ext_resource type="PackedScene" path="res://scenes/props/block.tscn" id="block"]
+[ext_resource type="PackedScene" path="res://scenes/echo.tscn" id="echo"]
+[ext_resource type="PackedScene" path="res://scenes/props/exit_door.tscn" id="exit"]
+[ext_resource type="PackedScene" path="res://scenes/props/gate.tscn" id="gate"]
+[ext_resource type="Script" uid="uid://bfvr65g7okmo5" path="res://scripts/level.gd" id="level"]
+[ext_resource type="PackedScene" path="res://scenes/props/pressure_plate.tscn" id="plate"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
+
+[node name="Level04" type="Node2D" unique_id=831460860]
+script = ExtResource("level")
+echo_delay = 8.0
+level_width = 2400
+
+[node name="Geometry" type="Node2D" parent="." unique_id=328838326]
+
+[node name="FloorLeft" parent="Geometry" unique_id=1596214123 instance=ExtResource("block")]
+position = Vector2(450, 700)
+collision_mask = 0
+size = Vector2(900, 40)
+
+[node name="FloorRight" parent="Geometry" unique_id=417455158 instance=ExtResource("block")]
+position = Vector2(2200, 700)
+collision_mask = 0
+size = Vector2(400, 40)
+
+[node name="WallLeft" parent="Geometry" unique_id=1326115603 instance=ExtResource("block")]
+position = Vector2(-20, 360)
+collision_mask = 0
+size = Vector2(40, 720)
+
+[node name="WallRight" parent="Geometry" unique_id=1830953602 instance=ExtResource("block")]
+position = Vector2(2420, 360)
+collision_mask = 0
+size = Vector2(40, 720)
+
+[node name="Plate" parent="." unique_id=103082961 instance=ExtResource("plate")]
+position = Vector2(220, 672)
+
+[node name="EchoPlatform1" parent="." unique_id=614777148 node_paths=PackedStringArray("plate") instance=ExtResource("gate")]
+position = Vector2(1000, 640)
+collision_mask = 0
+plate = NodePath("../Plate")
+solid_when_pressed = true
+size = Vector2(96, 24)
+color = Color(0.37, 0.83, 0.96, 1)
+
+[node name="EchoPlatform2" parent="." unique_id=533478815 node_paths=PackedStringArray("plate") instance=ExtResource("gate")]
+position = Vector2(1200, 640)
+collision_mask = 0
+plate = NodePath("../Plate")
+solid_when_pressed = true
+size = Vector2(96, 24)
+color = Color(0.37, 0.83, 0.96, 1)
+
+[node name="EchoPlatform3" parent="." unique_id=1462826175 node_paths=PackedStringArray("plate") instance=ExtResource("gate")]
+position = Vector2(1400, 640)
+collision_mask = 0
+plate = NodePath("../Plate")
+solid_when_pressed = true
+size = Vector2(96, 24)
+color = Color(0.37, 0.83, 0.96, 1)
+
+[node name="EchoPlatform4" parent="." unique_id=897012520 node_paths=PackedStringArray("plate") instance=ExtResource("gate")]
+position = Vector2(1600, 640)
+collision_mask = 0
+plate = NodePath("../Plate")
+solid_when_pressed = true
+size = Vector2(96, 24)
+color = Color(0.37, 0.83, 0.96, 1)
+
+[node name="EchoPlatform5" parent="." unique_id=1391092216 node_paths=PackedStringArray("plate") instance=ExtResource("gate")]
+position = Vector2(1800, 640)
+collision_mask = 0
+plate = NodePath("../Plate")
+solid_when_pressed = true
+size = Vector2(96, 24)
+color = Color(0.37, 0.83, 0.96, 1)
+
+[node name="Exit" parent="." unique_id=1553188136 instance=ExtResource("exit")]
+position = Vector2(2300, 640)
+
+[node name="Player" parent="." unique_id=912055022 instance=ExtResource("player")]
+position = Vector2(100, 656)
+
+[node name="Echo" parent="." unique_id=814297228 node_paths=PackedStringArray("player") instance=ExtResource("echo")]
+player = NodePath("../Player")

@@ -1,0 +1,66 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/level.gd" id="level"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/echo.tscn" id="echo"]
+[ext_resource type="PackedScene" path="res://scenes/props/block.tscn" id="block"]
+[ext_resource type="PackedScene" path="res://scenes/props/gate.tscn" id="gate"]
+[ext_resource type="PackedScene" path="res://scenes/props/pressure_plate.tscn" id="plate"]
+[ext_resource type="PackedScene" path="res://scenes/props/exit_door.tscn" id="exit"]
+[ext_resource type="PackedScene" path="res://scenes/props/elevator.tscn" id="elevator"]
+[ext_resource type="PackedScene" path="res://scenes/props/mirror_pickup.tscn" id="mirror"]
+
+[node name="Level05" type="Node2D"]
+script = ExtResource("level")
+echo_delay = 5.0
+
+[node name="Geometry" type="Node2D" parent="."]
+
+[node name="FloorLeft" parent="Geometry" instance=ExtResource("block")]
+position = Vector2(210, 700)
+size = Vector2(420, 40)
+
+[node name="FloorMid" parent="Geometry" instance=ExtResource("block")]
+position = Vector2(910, 700)
+size = Vector2(340, 40)
+
+[node name="FloorRight" parent="Geometry" instance=ExtResource("block")]
+position = Vector2(1250, 700)
+size = Vector2(60, 40)
+
+[node name="WallLeft" parent="Geometry" instance=ExtResource("block")]
+position = Vector2(-20, 360)
+size = Vector2(40, 720)
+
+[node name="WallRight" parent="Geometry" instance=ExtResource("block")]
+position = Vector2(1300, 360)
+size = Vector2(40, 720)
+
+[node name="PitPlate" parent="." instance=ExtResource("plate")]
+position = Vector2(220, 672)
+
+[node name="PitPlatform" parent="." node_paths=PackedStringArray("plate") instance=ExtResource("gate")]
+position = Vector2(580, 672)
+size = Vector2(96, 24)
+color = Color(0.37, 0.83, 0.96, 1)
+plate = NodePath("../PitPlate")
+solid_when_pressed = true
+
+[node name="LiftPlate" parent="." instance=ExtResource("plate")]
+position = Vector2(900, 672)
+
+[node name="Elevator" parent="." node_paths=PackedStringArray("plate") instance=ExtResource("elevator")]
+position = Vector2(1150, 688)
+plate = NodePath("../LiftPlate")
+travel = 480.0
+speed = 200.0
+return_speed = 500.0
+
+[node name="Exit" parent="." instance=ExtResource("exit")]
+position = Vector2(1150, 160)
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector2(100, 656)
+
+[node name="Echo" parent="." node_paths=PackedStringArray("player") instance=ExtResource("echo")]
+player = NodePath("../Player")

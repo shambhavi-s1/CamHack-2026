@@ -1,56 +1,37 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cqhtmmewpcgqy"]
 
-[ext_resource type="Script" path="res://scripts/level.gd" id="level"]
-[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
-[ext_resource type="PackedScene" path="res://scenes/echo.tscn" id="echo"]
 [ext_resource type="PackedScene" path="res://scenes/props/block.tscn" id="block"]
-[ext_resource type="PackedScene" path="res://scenes/props/gate.tscn" id="gate"]
-[ext_resource type="PackedScene" path="res://scenes/props/pressure_plate.tscn" id="plate"]
+[ext_resource type="PackedScene" path="res://scenes/echo.tscn" id="echo"]
 [ext_resource type="PackedScene" path="res://scenes/props/exit_door.tscn" id="exit"]
-[ext_resource type="PackedScene" path="res://scenes/props/pickup.tscn" id="pickup"]
-[ext_resource type="PackedScene" path="res://scenes/props/portal.tscn" id="portal"]
+[ext_resource type="Script" uid="uid://bfvr65g7okmo5" path="res://scripts/level.gd" id="level"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
 
-[node name="Level01" type="Node2D"]
+[node name="Level01" type="Node2D" unique_id=1562919847]
 script = ExtResource("level")
-title = "1 · Hold that thought"
-hint = "Your echo repeats your moves 2 seconds late. Step on the plate, then run for the gate. Your echo will hold the plate down after you leave."
-start_delay = 2.0
+echo_delay = 1.0
 
-[node name="Geometry" type="Node2D" parent="."]
+[node name="Geometry" type="Node2D" parent="." unique_id=1914803104]
 
-[node name="Floor" parent="Geometry" instance=ExtResource("block")]
+[node name="Floor" parent="Geometry" unique_id=1678693946 instance=ExtResource("block")]
 position = Vector2(640, 700)
+collision_mask = 0
 size = Vector2(1280, 40)
 
-[node name="WallLeft" parent="Geometry" instance=ExtResource("block")]
+[node name="WallLeft" parent="Geometry" unique_id=413845376 instance=ExtResource("block")]
 position = Vector2(-20, 360)
+collision_mask = 0
 size = Vector2(40, 720)
 
-[node name="WallRight" parent="Geometry" instance=ExtResource("block")]
+[node name="WallRight" parent="Geometry" unique_id=1938648384 instance=ExtResource("block")]
 position = Vector2(1300, 360)
+collision_mask = 0
 size = Vector2(40, 720)
 
-[node name="Ledge" parent="Geometry" instance=ExtResource("block")]
-position = Vector2(1050, 580)
-size = Vector2(160, 24)
-
-[node name="Plate" parent="." instance=ExtResource("plate")]
-position = Vector2(360, 672)
-
-[node name="Gate" parent="." node_paths=PackedStringArray("plate") instance=ExtResource("gate")]
-position = Vector2(760, 560)
-plate = NodePath("../Plate")
-
-[node name="Memory" parent="." instance=ExtResource("pickup")]
-position = Vector2(1050, 530)
-effect = 4
-piece_id = "l1_ticket"
-
-[node name="Exit" parent="." instance=ExtResource("exit")]
+[node name="Exit" parent="." unique_id=271281918 instance=ExtResource("exit")]
 position = Vector2(1180, 640)
 
-[node name="Player" parent="." instance=ExtResource("player")]
-position = Vector2(100, 640)
+[node name="Player" parent="." unique_id=1218756246 instance=ExtResource("player")]
+position = Vector2(100, 656)
 
-[node name="Echo" parent="." node_paths=PackedStringArray("player") instance=ExtResource("echo")]
+[node name="Echo" parent="." unique_id=561472565 node_paths=PackedStringArray("player") instance=ExtResource("echo")]
 player = NodePath("../Player")

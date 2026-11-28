@@ -1,0 +1,158 @@
+[gd_scene format=3 uid="uid://b3xgo8w82u66e"]
+
+[ext_resource type="PackedScene" path="res://scenes/props/block.tscn" id="block"]
+[ext_resource type="PackedScene" path="res://scenes/echo.tscn" id="echo"]
+[ext_resource type="PackedScene" path="res://scenes/props/elevator.tscn" id="elevator"]
+[ext_resource type="PackedScene" path="res://scenes/props/exit_door.tscn" id="exit"]
+[ext_resource type="PackedScene" path="res://scenes/props/gate.tscn" id="gate"]
+[ext_resource type="Script" uid="uid://bfvr65g7okmo5" path="res://scripts/level.gd" id="level"]
+[ext_resource type="PackedScene" path="res://scenes/props/mirror_pickup.tscn" id="mirror"]
+[ext_resource type="PackedScene" path="res://scenes/props/pressure_plate.tscn" id="plate"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
+
+[node name="Level06" type="Node2D" unique_id=393392260]
+script = ExtResource("level")
+echo_delay = 3.0
+level_height = 1440
+
+[node name="Geometry" type="Node2D" parent="." unique_id=1441273520]
+
+[node name="Floor" parent="Geometry" unique_id=515651506 instance=ExtResource("block")]
+position = Vector2(640, 1420)
+collision_mask = 0
+size = Vector2(1280, 40)
+
+[node name="WallLeft" parent="Geometry" unique_id=2110383596 instance=ExtResource("block")]
+position = Vector2(-20, 720)
+collision_mask = 0
+size = Vector2(40, 1440)
+
+[node name="WallRight" parent="Geometry" unique_id=1421866110 instance=ExtResource("block")]
+position = Vector2(1300, 720)
+collision_mask = 0
+size = Vector2(40, 1440)
+
+[node name="Divider" parent="Geometry" unique_id=989060051 instance=ExtResource("block")]
+position = Vector2(640, 734)
+collision_mask = 0
+size = Vector2(48, 940)
+
+[node name="TopPlatform" parent="Geometry" unique_id=237073641 instance=ExtResource("block")]
+position = Vector2(640, 252)
+collision_mask = 0
+size = Vector2(1040, 24)
+
+[node name="R1" parent="Geometry" unique_id=882675087 instance=ExtResource("block")]
+position = Vector2(1160, 1302)
+collision_mask = 0
+size = Vector2(240, 24)
+
+[node name="LR1" parent="Geometry" unique_id=6426652 instance=ExtResource("block")]
+position = Vector2(120, 1302)
+collision_mask = 0
+size = Vector2(240, 24)
+
+[node name="I2" parent="Geometry" unique_id=1089548154 instance=ExtResource("block")]
+position = Vector2(792, 1192)
+collision_mask = 0
+size = Vector2(256, 24)
+
+[node name="LI2" parent="Geometry" unique_id=495024202 instance=ExtResource("block")]
+position = Vector2(488, 1192)
+collision_mask = 0
+size = Vector2(256, 24)
+
+[node name="R3" parent="Geometry" unique_id=2072649442 instance=ExtResource("block")]
+position = Vector2(1160, 1082)
+collision_mask = 0
+size = Vector2(240, 24)
+
+[node name="LR3" parent="Geometry" unique_id=769290734 instance=ExtResource("block")]
+position = Vector2(120, 1082)
+collision_mask = 0
+size = Vector2(240, 24)
+
+[node name="I4" parent="Geometry" unique_id=1314535145 instance=ExtResource("block")]
+position = Vector2(772, 972)
+collision_mask = 0
+size = Vector2(216, 24)
+
+[node name="LI4" parent="Geometry" unique_id=1186063390 instance=ExtResource("block")]
+position = Vector2(508, 972)
+collision_mask = 0
+size = Vector2(216, 24)
+
+[node name="LEchoStep" parent="Geometry" unique_id=1482269553 instance=ExtResource("block")]
+position = Vector2(252, 872)
+collision_layer = 0
+collision_mask = 0
+size = Vector2(96, 24)
+color = Color(0.37, 0.83, 0.96, 1)
+echo_only = true
+
+[node name="EchoButton1" parent="." unique_id=1881592731 instance=ExtResource("plate")]
+position = Vector2(440, 1392)
+activated_by = 2
+
+[node name="Gate1" parent="." unique_id=1781613832 node_paths=PackedStringArray("plate") instance=ExtResource("gate")]
+position = Vector2(904, 1302)
+collision_mask = 0
+plate = NodePath("../EchoButton1")
+size = Vector2(32, 196)
+
+[node name="EchoButton2" parent="." unique_id=1628759725 instance=ExtResource("plate")]
+position = Vector2(530, 952)
+activated_by = 2
+
+[node name="EchoStep" parent="." unique_id=1877462807 node_paths=PackedStringArray("plate") instance=ExtResource("gate")]
+position = Vector2(1028, 872)
+collision_mask = 0
+plate = NodePath("../EchoButton2")
+solid_when_pressed = true
+size = Vector2(96, 24)
+color = Color(0.37, 0.83, 0.96, 1)
+
+[node name="EchoButton3" parent="." unique_id=1540090068 instance=ExtResource("plate")]
+position = Vector2(60, 752)
+scale = Vector2(2, 1)
+
+[node name="Elevator" parent="." unique_id=767480436 node_paths=PackedStringArray("plate") instance=ExtResource("elevator")]
+position = Vector2(1220, 768)
+collision_mask = 0
+plate = NodePath("../EchoButton3")
+travel = 520.0
+speed = 300.0
+size = Vector2(120, 16)
+
+[node name="LEchoElevator" parent="." unique_id=633946033 node_paths=PackedStringArray("mirror_of") instance=ExtResource("elevator")]
+position = Vector2(60, 768)
+collision_layer = 0
+collision_mask = 0
+travel = 520.0
+mirror_of = NodePath("../Elevator")
+size = Vector2(120, 16)
+color = Color(0.37, 0.83, 0.96, 1)
+echo_only = true
+
+[node name="Mirror" parent="." unique_id=1390562917 instance=ExtResource("mirror")]
+position = Vector2(640, 1376)
+height = 190.0
+
+[node name="AntiMirror" parent="." unique_id=395335974 instance=ExtResource("mirror")]
+position = Vector2(640, 216)
+mirrored = false
+height = 100.0
+
+[node name="EchoExit" parent="." unique_id=416485093 instance=ExtResource("exit")]
+position = Vector2(640, 200)
+scale = Vector2(1.3, 1.3)
+activated_by = 2
+
+[node name="Exit" parent="." unique_id=1299593448 instance=ExtResource("exit")]
+position = Vector2(640, 200)
+
+[node name="Player" parent="." unique_id=1967343562 instance=ExtResource("player")]
+position = Vector2(500, 1376)
+
+[node name="Echo" parent="." unique_id=1133838013 node_paths=PackedStringArray("player") instance=ExtResource("echo")]
+player = NodePath("../Player")

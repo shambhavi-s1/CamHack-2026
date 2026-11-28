@@ -1,57 +1,52 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://knc142004op7"]
 
-[ext_resource type="Script" path="res://scripts/level.gd" id="level"]
-[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
-[ext_resource type="PackedScene" path="res://scenes/echo.tscn" id="echo"]
 [ext_resource type="PackedScene" path="res://scenes/props/block.tscn" id="block"]
-[ext_resource type="PackedScene" path="res://scenes/props/gate.tscn" id="gate"]
-[ext_resource type="PackedScene" path="res://scenes/props/pressure_plate.tscn" id="plate"]
+[ext_resource type="PackedScene" path="res://scenes/echo.tscn" id="echo"]
 [ext_resource type="PackedScene" path="res://scenes/props/exit_door.tscn" id="exit"]
-[ext_resource type="PackedScene" path="res://scenes/props/pickup.tscn" id="pickup"]
-[ext_resource type="PackedScene" path="res://scenes/props/portal.tscn" id="portal"]
+[ext_resource type="Script" uid="uid://bfvr65g7okmo5" path="res://scripts/level.gd" id="level"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
 
-[node name="Level02" type="Node2D"]
+[node name="Level02" type="Node2D" unique_id=1599652372]
 script = ExtResource("level")
-title = "2 · Two places at once"
-hint = "Gold door: you. Cyan door: your echo. Both have to be filled at the same moment. Your echo is only 1.5s behind, which isn't long enough to get between them..."
-start_delay = 1.5
+echo_delay = 1.5
 
-[node name="Geometry" type="Node2D" parent="."]
+[node name="Geometry" type="Node2D" parent="." unique_id=2117901003]
 
-[node name="Floor" parent="Geometry" instance=ExtResource("block")]
-position = Vector2(640, 700)
-size = Vector2(1280, 40)
+[node name="FloorLeft" parent="Geometry" unique_id=1067663970 instance=ExtResource("block")]
+position = Vector2(255, 700)
+collision_mask = 0
+size = Vector2(610, 40)
 
-[node name="WallLeft" parent="Geometry" instance=ExtResource("block")]
+[node name="FloorRight" parent="Geometry" unique_id=1163710134 instance=ExtResource("block")]
+position = Vector2(1130, 700)
+collision_mask = 0
+size = Vector2(300, 40)
+
+[node name="Box" parent="Geometry" unique_id=680667379 instance=ExtResource("block")]
+position = Vector2(260, 656)
+collision_mask = 0
+size = Vector2(64, 48)
+
+[node name="Platform" parent="Geometry" unique_id=2073838048 instance=ExtResource("block")]
+position = Vector2(700, 580)
+collision_mask = 0
+size = Vector2(160, 24)
+
+[node name="WallLeft" parent="Geometry" unique_id=338983468 instance=ExtResource("block")]
 position = Vector2(-20, 360)
+collision_mask = 0
 size = Vector2(40, 720)
 
-[node name="WallRight" parent="Geometry" instance=ExtResource("block")]
+[node name="WallRight" parent="Geometry" unique_id=1777024127 instance=ExtResource("block")]
 position = Vector2(1300, 360)
+collision_mask = 0
 size = Vector2(40, 720)
 
-[node name="Platform" parent="Geometry" instance=ExtResource("block")]
-position = Vector2(640, 580)
-size = Vector2(200, 24)
-
-[node name="EchoExit" parent="." instance=ExtResource("exit")]
-position = Vector2(250, 640)
-activated_by = 2
-
-[node name="Exit" parent="." instance=ExtResource("exit")]
+[node name="Exit" parent="." unique_id=783997925 instance=ExtResource("exit")]
 position = Vector2(1180, 640)
 
-[node name="DelayUp" parent="." instance=ExtResource("pickup")]
-position = Vector2(600, 540)
-value = 2.5
+[node name="Player" parent="." unique_id=1756511025 instance=ExtResource("player")]
+position = Vector2(100, 656)
 
-[node name="Memory" parent="." instance=ExtResource("pickup")]
-position = Vector2(680, 440)
-effect = 4
-piece_id = "l2_scarf"
-
-[node name="Player" parent="." instance=ExtResource("player")]
-position = Vector2(100, 640)
-
-[node name="Echo" parent="." node_paths=PackedStringArray("player") instance=ExtResource("echo")]
+[node name="Echo" parent="." unique_id=1993077274 node_paths=PackedStringArray("player") instance=ExtResource("echo")]
 player = NodePath("../Player")
