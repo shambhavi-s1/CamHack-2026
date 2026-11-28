@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/level.gd" id="level"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/echo.tscn" id="echo"]
+[ext_resource type="PackedScene" path="res://scenes/props/block.tscn" id="block"]
+[ext_resource type="PackedScene" path="res://scenes/props/gate.tscn" id="gate"]
+[ext_resource type="PackedScene" path="res://scenes/props/pressure_plate.tscn" id="plate"]
+[ext_resource type="PackedScene" path="res://scenes/props/exit_door.tscn" id="exit"]
+[ext_resource type="PackedScene" path="res://scenes/props/pickup.tscn" id="pickup"]
+[ext_resource type="PackedScene" path="res://scenes/props/portal.tscn" id="portal"]
+
+[node name="Level02" type="Node2D"]
+script = ExtResource("level")
+title = "2 · Two places at once"
+hint = "Gold door: you. Cyan door: your echo. Both have to be filled at the same moment. Your echo is only 1.5s behind, which isn't long enough to get between them..."
+start_delay = 1.5
+
+[node name="Geometry" type="Node2D" parent="."]
+
+[node name="Floor" parent="Geometry" instance=ExtResource("block")]
+position = Vector2(640, 700)
+size = Vector2(1280, 40)
+
+[node name="WallLeft" parent="Geometry" instance=ExtResource("block")]
+position = Vector2(-20, 360)
+size = Vector2(40, 720)
+
+[node name="WallRight" parent="Geometry" instance=ExtResource("block")]
+position = Vector2(1300, 360)
+size = Vector2(40, 720)
+
+[node name="Platform" parent="Geometry" instance=ExtResource("block")]
+position = Vector2(640, 580)
+size = Vector2(200, 24)
+
+[node name="EchoExit" parent="." instance=ExtResource("exit")]
+position = Vector2(250, 640)
+activated_by = 2
+
+[node name="Exit" parent="." instance=ExtResource("exit")]
+position = Vector2(1180, 640)
+
+[node name="DelayUp" parent="." instance=ExtResource("pickup")]
+position = Vector2(600, 540)
+value = 2.5
+
+[node name="Memory" parent="." instance=ExtResource("pickup")]
+position = Vector2(680, 440)
+effect = 4
+piece_id = "l2_scarf"
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector2(100, 640)
+
+[node name="Echo" parent="." node_paths=PackedStringArray("player") instance=ExtResource("echo")]
+player = NodePath("../Player")

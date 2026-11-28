@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/pressure_plate.gd" id="1_plate"]
+
+[sub_resource type="RectangleShape2D" id="shape"]
+size = Vector2(64, 16)
+
+[node name="PressurePlate" type="Area2D"]
+script = ExtResource("1_plate")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("shape")
+
+[node name="Visual" type="ColorRect" parent="."]
+offset_left = -32.0
+offset_top = -8.0
+offset_right = 32.0
+offset_bottom = 8.0
+pivot_offset = Vector2(32, 16)
+mouse_filter = 2

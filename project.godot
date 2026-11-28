@@ -1,0 +1,37 @@
+; Engine configuration file.
+; Edit through Project > Project Settings in the Godot editor where possible.
+
+config_version=5
+
+[application]
+
+config/name="Out of Sync"
+config/description="A puzzle platformer where your echo replays your moves a few seconds late."
+run/main_scene="res://scenes/ui/menu.tscn"
+config/features=PackedStringArray("4.7")
+
+[autoload]
+
+GameState="*res://scripts/game_state.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+
+[layer_names]
+
+2d_physics/layer_1="world"
+2d_physics/layer_2="player"
+2d_physics/layer_3="echo"
+
+[physics]
+
+common/physics_ticks_per_second=60
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
