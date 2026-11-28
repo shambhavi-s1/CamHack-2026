@@ -14,7 +14,7 @@ extends CharacterBody2D
 ## One snapshot per physics tick, oldest first.
 var history: Array[Dictionary] = []
 var facing := 1
-## Set by MirrorPickup. While true, the echo replays your moves reflected left/right.
+## Set by Level.start_mirrored. While true, the echo replays your moves reflected left/right.
 var mirrored := false
 ## Set by GravityPickup. Flips gravity for the player only; you fall to the ceiling.
 var gravity_flipped := false:
@@ -34,6 +34,7 @@ var _sprite: AnimatedSprite2D
 
 func _ready() -> void:
 	_mover = Mover.new(self)
+	z_index = 1  # draw on top of the echo
 	_sprite = CharacterSprites.make_sprite(visual, CharacterSprites.PLAYER_ROW)
 	_record()  # the echo always has at least one frame to show
 

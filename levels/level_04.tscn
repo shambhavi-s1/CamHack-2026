@@ -7,11 +7,12 @@
 [ext_resource type="Script" uid="uid://bfvr65g7okmo5" path="res://scripts/level.gd" id="level"]
 [ext_resource type="PackedScene" path="res://scenes/props/pressure_plate.tscn" id="plate"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/props/spikes.tscn" id="spikes"]
 
 [node name="Level04" type="Node2D" unique_id=831460860]
 script = ExtResource("level")
-echo_delay = 7.0
-level_width = 3000
+echo_delay = 6.0
+level_width = 3200
 
 [node name="Geometry" type="Node2D" parent="." unique_id=328838326]
 
@@ -21,9 +22,9 @@ collision_mask = 0
 size = Vector2(900, 40)
 
 [node name="FloorRight" parent="Geometry" unique_id=417455158 instance=ExtResource("block")]
-position = Vector2(2500, 700)
+position = Vector2(2600, 700)
 collision_mask = 0
-size = Vector2(1000, 40)
+size = Vector2(1200, 40)
 
 [node name="WallLeft" parent="Geometry" unique_id=1326115603 instance=ExtResource("block")]
 position = Vector2(-20, 360)
@@ -31,12 +32,18 @@ collision_mask = 0
 size = Vector2(40, 720)
 
 [node name="WallRight" parent="Geometry" unique_id=1830953602 instance=ExtResource("block")]
-position = Vector2(3020, 360)
+position = Vector2(3220, 360)
 collision_mask = 0
 size = Vector2(40, 720)
 
 [node name="Plate" parent="." unique_id=103082961 instance=ExtResource("plate")]
-position = Vector2(220, 672)
+position = Vector2(300, 672)
+
+[node name="Spikes1" parent="." instance=ExtResource("spikes")]
+position = Vector2(500, 680)
+
+[node name="Spikes2" parent="." instance=ExtResource("spikes")]
+position = Vector2(750, 680)
 
 [node name="EchoPlatform1" parent="." unique_id=614777148 node_paths=PackedStringArray("plate") instance=ExtResource("gate")]
 position = Vector2(1000, 640)
@@ -93,13 +100,16 @@ color = Color(0.94, 0.38, 0.35, 1)
 plate = NodePath("../RedPad")
 
 [node name="GreenWall" parent="." node_paths=PackedStringArray("plate") instance=ExtResource("gate")]
-position = Vector2(2716, 340)
+position = Vector2(2916, 340)
 size = Vector2(32, 680)
 color = Color(0.31, 0.82, 0.48, 1)
 plate = NodePath("../GreenPad")
 
+[node name="SpikesBetweenWalls" parent="." instance=ExtResource("spikes")]
+position = Vector2(2741, 680)
+
 [node name="Exit" parent="." unique_id=1553188136 instance=ExtResource("exit")]
-position = Vector2(2900, 640)
+position = Vector2(3100, 640)
 
 [node name="Player" parent="." unique_id=912055022 instance=ExtResource("player")]
 position = Vector2(100, 656)

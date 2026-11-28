@@ -1,14 +1,19 @@
 @tool
 class_name Block
 extends StaticBody2D
-## A solid rectangle. Set `size` in the inspector; the collision shape and
-## visual are built to match (and update live in the editor).
+## A solid rectangle of brick. Set `size` in the inspector; the collision shape
+## and visual are built to match (and update live in the editor).
+## The brick tile (res://art/brick.png) is near-white, so `color` tints it:
+## plain blocks are stone grey, button-controlled ones take their colour.
+
+const BRICK := preload("res://art/brick.png")
+const BRICK_SCALE := 2.0  # 16px tile drawn at 2x, like the other pixel art
 
 @export var size := Vector2(128, 32):
 	set(v):
 		size = v
 		_refresh()
-@export var color := Color("4a4a5a"):
+@export var color := Color("6c6c7a"):  # stone grey
 	set(v):
 		color = v
 		_refresh()
@@ -21,7 +26,7 @@ extends StaticBody2D
 		_refresh()
 
 var _shape: CollisionShape2D
-var _rect: ColorRect
+var _rect: TextureRect
 
 
 func _ready() -> void:
@@ -31,7 +36,12 @@ func _ready() -> void:
 	_shape = CollisionShape2D.new()
 	_shape.shape = RectangleShape2D.new()
 	add_child(_shape)
-	_rect = ColorRect.new()
+	_rect = TextureRect.new()
+	_rect.texture = BRICK
+	_rect.stretch_mode = TextureRect.STRETCH_TILE
+	_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_rect.scale = Vector2(BRICK_SCALE, BRICK_SCALE)
 	_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_rect)
 	if echo_only:
@@ -44,9 +54,10 @@ func _refresh() -> void:
 	if _shape == null:
 		return
 	(_shape.shape as RectangleShape2D).size = size
-	_rect.size = size
+	# Tiled in art pixels, then scaled up, so bricks are whole and crisp.
+	_rect.size = size / BRICK_SCALE
 	_rect.position = -size / 2.0
-	_rect.color = color
+	_rect.self_modulate = color
 	_rect.modulate.a = 0.35 if echo_only else 1.0
 
 

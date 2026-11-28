@@ -7,16 +7,18 @@
 [ext_resource type="Script" uid="uid://bfvr65g7okmo5" path="res://scripts/level.gd" id="level"]
 [ext_resource type="PackedScene" path="res://scenes/props/pressure_plate.tscn" id="plate"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/props/spikes.tscn" id="spikes"]
 
 [node name="Level03" type="Node2D" unique_id=268871897]
 script = ExtResource("level")
+level_width = 1500
 
 [node name="Geometry" type="Node2D" parent="." unique_id=1106509077]
 
 [node name="Floor" parent="Geometry" unique_id=1083279425 instance=ExtResource("block")]
-position = Vector2(640, 700)
+position = Vector2(750, 700)
 collision_mask = 0
-size = Vector2(1280, 40)
+size = Vector2(1500, 40)
 
 [node name="WallLeft" parent="Geometry" unique_id=1080094359 instance=ExtResource("block")]
 position = Vector2(-20, 360)
@@ -24,7 +26,7 @@ collision_mask = 0
 size = Vector2(40, 720)
 
 [node name="WallRight" parent="Geometry" unique_id=321803810 instance=ExtResource("block")]
-position = Vector2(1300, 360)
+position = Vector2(1520, 360)
 collision_mask = 0
 size = Vector2(40, 720)
 
@@ -37,8 +39,11 @@ collision_mask = 0
 plate = NodePath("../Plate")
 size = Vector2(32, 680)
 
+[node name="Spikes" parent="." instance=ExtResource("spikes")]
+position = Vector2(960, 680)
+
 [node name="Exit" parent="." unique_id=641424312 instance=ExtResource("exit")]
-position = Vector2(1180, 640)
+position = Vector2(1400, 640)
 
 [node name="Player" parent="." unique_id=821544643 instance=ExtResource("player")]
 position = Vector2(100, 656)

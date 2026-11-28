@@ -5,11 +5,11 @@ extends Node2D
 ## through walls and can't die, but its Hitbox (group "echo") still presses plates.
 ##
 ## Two reflections can be applied to the replayed position:
-##   Mirror (MirrorPickup): reflected left/right across `mirror_axis_x`.
+##   Mirror (Level.start_mirrored): reflected left/right across `mirror_axis_x`.
 ##   Gravity flip (GravityPickup): reflected top/bottom across `flip_axis_y`,
 ##   so while you run on the ceiling the echo runs along the floor.
-## Both pickups only trigger when you're exactly on their axis, so the echo's
-## path never jumps when a reflection switches on or off.
+## The gravity pickup only triggers when you're exactly on its axis, so the
+## echo's path never jumps when the flip switches on or off.
 
 ## The ghost is a little see-through; it takes a purple tint while mirrored.
 const TINT := Color(1, 1, 1, 0.7)

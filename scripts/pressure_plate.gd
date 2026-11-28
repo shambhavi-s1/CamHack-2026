@@ -7,7 +7,12 @@ extends Trigger
 signal changed(pressed: bool)
 
 ## Colour of the pad. Leave transparent to colour by who can press it.
-@export var colour := Color(0, 0, 0, 0)
+## Level sets this to match the blocks the pad controls.
+@export var colour := Color(0, 0, 0, 0):
+	set(v):
+		colour = v
+		if is_node_ready():
+			_update_visual()
 
 var pressed := false
 

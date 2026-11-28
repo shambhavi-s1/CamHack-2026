@@ -8,8 +8,8 @@
 [ext_resource type="PackedScene" path="res://scenes/props/pressure_plate.tscn" id="plate"]
 [ext_resource type="PackedScene" path="res://scenes/props/exit_door.tscn" id="exit"]
 [ext_resource type="PackedScene" path="res://scenes/props/elevator.tscn" id="elevator"]
-[ext_resource type="PackedScene" path="res://scenes/props/mirror_pickup.tscn" id="mirror"]
 [ext_resource type="PackedScene" path="res://scenes/props/gravity_pickup.tscn" id="gravity"]
+[ext_resource type="PackedScene" path="res://scenes/props/spikes.tscn" id="spikes"]
 
 [node name="Level07" type="Node2D"]
 script = ExtResource("level")
@@ -159,8 +159,30 @@ size = Vector2(32, 200)
 color = Color(0.31, 0.82, 0.48, 1)
 plate = NodePath("../P3Green")
 
+[node name="P1Spikes" parent="." instance=ExtResource("spikes")]
+position = Vector2(800, 40)
+rotation = 3.14159
+
+[node name="P1SpikesTwin" parent="." instance=ExtResource("spikes")]
+position = Vector2(800, 680)
+
+[node name="WalkSpikes" parent="." instance=ExtResource("spikes")]
+position = Vector2(1800, 40)
+rotation = 3.14159
+
+[node name="WalkSpikesTwin" parent="." instance=ExtResource("spikes")]
+position = Vector2(1800, 680)
+
+[node name="P3Spikes" parent="." instance=ExtResource("spikes")]
+position = Vector2(3850, 400)
+rotation = 3.14159
+
+[node name="P3SpikesTwin" parent="." instance=ExtResource("spikes")]
+position = Vector2(3850, 320)
+
 [node name="Exit" parent="." instance=ExtResource("exit")]
 position = Vector2(4120, 440)
+upside_down = true
 
 [node name="P3EchoLift" parent="." node_paths=PackedStringArray("mirror_of") instance=ExtResource("elevator")]
 position = Vector2(3660, 688)

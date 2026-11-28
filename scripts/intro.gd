@@ -1,14 +1,16 @@
 extends Control
-## Opening story: one line per screen, then the title, then level 1.
+## Opening story: one line per screen over the stormy sky, then the credit and
+## the title (with a lightning strike), then level 1.
 ## Any key, click or jump moves on (after the line has faded in). Esc skips.
 
-const BACKGROUND := Color("15183c")  # the game-wide navy (tiny hint of purple)
 const CREDITS_BACKGROUND := Color("1b1c4a")  # navy with a hint of purple, after the fade
 const GLOW := Color(0.6, 0.35, 0.95)  # purple glow around all text
 ## Glow layers behind the text: outline width (px) and opacity, widest and faintest last.
 const GLOW_LAYERS := [[6, 0.06], [14, 0.045], [24, 0.035], [36, 0.025]]
 const TEXT_COLOUR := Color("a3a3a3")
 const FONT := preload("res://fonts/Cinzel.ttf")
+## Brotheric (demo, free for personal use - see fonts/Brotheric-LICENSE.txt).
+const TITLE_FONT := preload("res://fonts/Brotheric.otf")
 
 ## Each screen is a line of text with a style, or a fade to black.
 ## "auto": seconds before moving on by itself (a key still skips it).
@@ -19,25 +21,26 @@ const SCREENS := [
 	{"style": "story", "text": "Feeling a sudden sense of responsibility for this poor soul, you accept."},
 	{"fade": true},
 	{"style": "credit", "text": "The Magpies present...", "auto": 2.5},
-	{"style": "title", "text": "OUT OF SINK"},
+	{"style": "title", "text": "Out of Sink", "lightning": true},
 ]
 
 const STYLES := {
-	"story": {"size": 30, "colour": TEXT_COLOUR},
-	"credit": {"size": 28, "colour": TEXT_COLOUR},
-	"title": {"size": 104, "colour": TEXT_COLOUR},
+	"story": {"size": 30, "colour": TEXT_COLOUR, "font": FONT, "fade_in": 1.0},
+	"credit": {"size": 28, "colour": TEXT_COLOUR, "font": FONT, "fade_in": 1.0},
+	"title": {"size": 140, "colour": TEXT_COLOUR, "font": TITLE_FONT, "fade_in": 0.15},
 }
 
 var _index := -1
 var _busy := false  # true while fading, so key presses don't skip half a fade
-var _bg: ColorRect
+var _bg: ColorRect  # covers the sky: clear for the story, then black, then navy
 var _label: Label
 var _hint: Label
 
 
 func _ready() -> void:
+	add_child(StormSky.new())
 	_bg = ColorRect.new()
-	_bg.color = BACKGROUND
+	_bg.color = Color(0, 0, 0, 0)
 	_bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(_bg)
 
@@ -106,9 +109,11 @@ func _next() -> void:
 		return
 
 	var style: Dictionary = STYLES[screen["style"]]
-	_set_text(_label, screen["text"], style["size"])
+	_set_text(_label, screen["text"], style["size"], style["font"])
 	_label.add_theme_color_override("font_color", style["colour"])
-	await _fade(_label, 1.0, 1.0)
+	if screen.get("lightning", false):
+		Weather.lightning(true)  # very bright flash and an immediate thunder crack
+	await _fade(_label, 1.0, style["fade_in"])
 	_busy = false
 
 	var shown := _index
@@ -139,14 +144,15 @@ func _add_glow(label: Label, strength: float) -> void:
 		layer.add_theme_constant_override("outline_size", int(spec[0] * strength))
 		layer.add_theme_color_override("font_outline_color", Color(GLOW, spec[1]))
 		label.add_child(layer)
-	_set_text(label, label.text, label.get_theme_font_size("font_size"))
+	_set_text(label, label.text, label.get_theme_font_size("font_size"), FONT)
 
 
-func _set_text(label: Label, text: String, font_size: int) -> void:
+func _set_text(label: Label, text: String, font_size: int, font: Font) -> void:
 	for node in [label] + label.get_children():
 		var l := node as Label
 		l.text = text
 		l.add_theme_font_size_override("font_size", font_size)
+		l.add_theme_font_override("font", font)
 
 
 func _fade(node: CanvasItem, alpha: float, seconds: float) -> Signal:
@@ -157,4 +163,11 @@ func _fade(node: CanvasItem, alpha: float, seconds: float) -> Signal:
 
 func _start_game() -> void:
 	set_process_unhandled_input(false)
+	_busy = true
+	# Fade to black; the level then fades in from black.
+	var t := create_tween().set_parallel()
+	t.tween_property(_bg, "color", Color.BLACK, 0.7)
+	t.tween_property(_label, "modulate:a", 0.0, 0.5)
+	t.tween_property(_hint, "modulate:a", 0.0, 0.3)
+	await t.finished
 	GameState.load_level(0)

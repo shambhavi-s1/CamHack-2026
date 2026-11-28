@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://b5gw8w36ad7du"
-path="res://.godot/imported/rain.wav-6e0fcd5e5675a5b4610cd1cf4061c940.sample"
+uid="uid://cfacf262v1arl"
+path="res://.godot/imported/crow_1.wav-67f9b6d03979adf30a3025f66746b4a0.sample"
 
 [deps]
 
-source_file="res://audio/rain.wav"
-dest_files=["res://.godot/imported/rain.wav-6e0fcd5e5675a5b4610cd1cf4061c940.sample"]
+source_file="res://audio/crow_1.wav"
+dest_files=["res://.godot/imported/crow_1.wav-67f9b6d03979adf30a3025f66746b4a0.sample"]
 
 [params]
 

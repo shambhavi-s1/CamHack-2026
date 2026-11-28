@@ -8,8 +8,6 @@
 [ext_resource type="PackedScene" path="res://scenes/props/pressure_plate.tscn" id="plate"]
 [ext_resource type="PackedScene" path="res://scenes/props/exit_door.tscn" id="exit"]
 [ext_resource type="PackedScene" path="res://scenes/props/elevator.tscn" id="elevator"]
-[ext_resource type="PackedScene" path="res://scenes/props/mirror_pickup.tscn" id="mirror"]
-
 [node name="Level05" type="Node2D"]
 script = ExtResource("level")
 echo_delay = 5.0

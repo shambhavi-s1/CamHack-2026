@@ -1,40 +1,11 @@
 [gd_scene format=3 uid="uid://cqhtmmewpcgqy"]
 
-[ext_resource type="Texture2D" uid="uid://cxt8ab0qhpsot" path="res://scenes/spritesheet.png" id="5_q7ibo"]
 [ext_resource type="PackedScene" path="res://scenes/props/block.tscn" id="block"]
 [ext_resource type="PackedScene" path="res://scenes/echo.tscn" id="echo"]
 [ext_resource type="PackedScene" path="res://scenes/props/exit_door.tscn" id="exit"]
 [ext_resource type="Script" uid="uid://bfvr65g7okmo5" path="res://scripts/level.gd" id="level"]
 [ext_resource type="PackedScene" uid="uid://b22uoky8i0si4" path="res://scenes/player.tscn" id="player"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_j0sdw"]
-atlas = ExtResource("5_q7ibo")
-region = Rect2(32, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jy02f"]
-atlas = ExtResource("5_q7ibo")
-region = Rect2(64, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5dxk1"]
-atlas = ExtResource("5_q7ibo")
-region = Rect2(96, 0, 32, 32)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_mllcm"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_j0sdw")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_jy02f")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_5dxk1")
-}],
-"loop": 1,
-"name": &"walking",
-"speed": 5.0
-}]
+[ext_resource type="PackedScene" path="res://scenes/props/spikes.tscn" id="spikes"]
 
 [node name="Level01" type="Node2D" unique_id=1562919847]
 script = ExtResource("level")
@@ -57,18 +28,18 @@ position = Vector2(1300, 360)
 collision_mask = 0
 size = Vector2(40, 720)
 
+[node name="Spikes" parent="." unique_id=457879883 instance=ExtResource("spikes")]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(640, 680)
+collision_layer = 0
+collision_mask = 2
+
 [node name="Exit" parent="." unique_id=271281918 instance=ExtResource("exit")]
 position = Vector2(1180, 640)
 
 [node name="Player" parent="." unique_id=1218756246 instance=ExtResource("player")]
 position = Vector2(100, 656)
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=940327047]
-position = Vector2(-5, -0.9999995)
-scale = Vector2(1.375, 1.375)
-sprite_frames = SubResource("SpriteFrames_mllcm")
-animation = &"walking"
-frame_progress = 0.10711514
 
 [node name="Echo" parent="." unique_id=561472565 node_paths=PackedStringArray("player") instance=ExtResource("echo")]
 player = NodePath("../Player")

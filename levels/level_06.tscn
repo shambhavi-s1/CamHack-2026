@@ -6,14 +6,16 @@
 [ext_resource type="PackedScene" path="res://scenes/props/exit_door.tscn" id="exit"]
 [ext_resource type="PackedScene" path="res://scenes/props/gate.tscn" id="gate"]
 [ext_resource type="Script" uid="uid://bfvr65g7okmo5" path="res://scripts/level.gd" id="level"]
-[ext_resource type="PackedScene" path="res://scenes/props/mirror_pickup.tscn" id="mirror"]
 [ext_resource type="PackedScene" path="res://scenes/props/pressure_plate.tscn" id="plate"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/props/shimmer.tscn" id="shimmer"]
+[ext_resource type="Texture2D" path="res://art/gelato_shop.png" id="shop"]
 
 [node name="Level06" type="Node2D" unique_id=393392260]
 script = ExtResource("level")
 echo_delay = 3.0
 level_height = 1440
+start_mirrored = true
 
 [node name="Geometry" type="Node2D" parent="." unique_id=1441273520]
 
@@ -134,25 +136,24 @@ size = Vector2(120, 16)
 color = Color(0.37, 0.83, 0.96, 1)
 echo_only = true
 
-[node name="Mirror" parent="." unique_id=1390562917 instance=ExtResource("mirror")]
-position = Vector2(640, 1376)
-height = 190.0
+[node name="Shimmer" parent="." instance=ExtResource("shimmer")]
+position = Vector2(640, 1302)
+size = Vector2(16, 196)
 
-[node name="AntiMirror" parent="." unique_id=395335974 instance=ExtResource("mirror")]
-position = Vector2(640, 216)
-mirrored = false
-height = 100.0
+[node name="GelatoShop" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(840, 125.5)
+texture = ExtResource("shop")
 
 [node name="EchoExit" parent="." unique_id=416485093 instance=ExtResource("exit")]
-position = Vector2(640, 200)
-scale = Vector2(1.3, 1.3)
+position = Vector2(610, 200)
 activated_by = 2
 
 [node name="Exit" parent="." unique_id=1299593448 instance=ExtResource("exit")]
-position = Vector2(640, 200)
+position = Vector2(670, 200)
 
 [node name="Player" parent="." unique_id=1967343562 instance=ExtResource("player")]
-position = Vector2(500, 1376)
+position = Vector2(760, 1376)
 
 [node name="Echo" parent="." unique_id=1133838013 node_paths=PackedStringArray("player") instance=ExtResource("echo")]
 player = NodePath("../Player")
