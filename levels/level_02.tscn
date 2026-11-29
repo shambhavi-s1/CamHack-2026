@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://knc142004op7"]
 
+[ext_resource type="Script" path="res://scripts/echo_sign.gd" id="sign"]
 [ext_resource type="PackedScene" path="res://scenes/props/block.tscn" id="block"]
 [ext_resource type="PackedScene" path="res://scenes/echo.tscn" id="echo"]
 [ext_resource type="PackedScene" path="res://scenes/props/exit_door.tscn" id="exit"]
@@ -42,6 +43,11 @@ size = Vector2(40, 720)
 position = Vector2(1300, 360)
 collision_mask = 0
 size = Vector2(40, 720)
+
+[node name="EchoSign" type="Node2D" parent="."]
+texture_filter = 1
+position = Vector2(420, 300)
+script = ExtResource("sign")
 
 [node name="Exit" parent="." unique_id=783997925 instance=ExtResource("exit")]
 position = Vector2(1180, 640)

@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://b22uoky8i0si4" path="res://scenes/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://scenes/props/spikes.tscn" id="spikes"]
 [ext_resource type="Script" path="res://scripts/lamppost.gd" id="lamp"]
+[ext_resource type="Script" path="res://scripts/controls_sign.gd" id="sign"]
 
 [node name="Level01" type="Node2D" unique_id=1562919847]
 script = ExtResource("level")
@@ -28,6 +29,10 @@ size = Vector2(40, 720)
 position = Vector2(1300, 360)
 collision_mask = 0
 size = Vector2(40, 720)
+
+[node name="ControlsSign" type="Node2D" parent="."]
+position = Vector2(560, 300)
+script = ExtResource("sign")
 
 [node name="Lamppost" type="Node2D" parent="."]
 position = Vector2(470, 680)

@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://art/toilet-door.png" id="toilet"]
 [ext_resource type="Script" path="res://scripts/torch.gd" id="torch"]
 [ext_resource type="Script" path="res://scripts/level.gd" id="level"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
@@ -17,6 +18,7 @@ script = ExtResource("level")
 echo_delay = 5.5
 stone_blocks = true
 indoors = true
+ending_scene = "res://scenes/ui/ending.tscn"
 level_width = 4240
 
 [node name="Geometry" type="Node2D" parent="."]
@@ -186,6 +188,7 @@ position = Vector2(3850, 320)
 [node name="Exit" parent="." instance=ExtResource("exit")]
 position = Vector2(4120, 440)
 upside_down = true
+door_texture = ExtResource("toilet")
 
 [node name="P3EchoLift" parent="." node_paths=PackedStringArray("mirror_of") instance=ExtResource("elevator")]
 position = Vector2(3660, 688)
@@ -204,6 +207,7 @@ echo_only = true
 [node name="EchoExit" parent="." instance=ExtResource("exit")]
 position = Vector2(4120, 280)
 activated_by = 2
+door_texture = ExtResource("toilet")
 
 [node name="Torch1" type="Node2D" parent="."]
 position = Vector2(700, 420)

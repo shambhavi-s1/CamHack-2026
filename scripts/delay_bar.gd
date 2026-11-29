@@ -12,6 +12,9 @@ const HEIGHT := 14.0
 const ICON_SIZE := Vector2(24, 36)
 const GAP := 8.0
 const DOT_EVERY := 0.5  # seconds between dots
+const LABEL_FONT := preload("res://fonts/Cinzel.ttf")  # same as the intro
+const LABEL_SIZE := 16
+const LABEL_COLOUR := Color(0.9, 0.9, 0.95, 0.85)
 
 const GHOST_COLOUR := Color(0.37, 0.83, 0.96)  # bar fill
 ## Ghost icon tint: see-through like the echo, purple while mirrored.
@@ -50,6 +53,11 @@ func _draw() -> void:
 			CharacterSprites.idle_region(CharacterSprites.GHOST_ROW), tint)
 	draw_texture_rect_region(sheet, Rect2(Vector2(x1 + GAP, 0), ICON_SIZE),
 			CharacterSprites.idle_region(CharacterSprites.PLAYER_ROW))
+
+	# "Delay" in the intro's font, centred under the bar.
+	var text_w := LABEL_FONT.get_string_size("Delay", HORIZONTAL_ALIGNMENT_LEFT, -1, LABEL_SIZE).x
+	draw_string(LABEL_FONT, Vector2(x0 + (bar_len - text_w) / 2.0, bar.end.y + LABEL_SIZE + 10.0),
+			"Delay", HORIZONTAL_ALIGNMENT_LEFT, -1, LABEL_SIZE, LABEL_COLOUR)
 
 	draw_rect(bar, Color(0, 0, 0, 0.45))
 	draw_rect(Rect2(bar.position, Vector2(bar_len * fill, HEIGHT)), Color(GHOST_COLOUR, 0.55))

@@ -25,6 +25,14 @@ const INPUTS := {
 
 var level_index := 0
 
+## Overall sound level, 0..1 (Settings). Saved between sessions.
+var volume := 0.8:
+	set(v):
+		volume = clampf(v, 0.0, 1.0)
+		AudioServer.set_bus_volume_db(0, linear_to_db(maxf(volume, 0.0001)))
+
+const SETTINGS_PATH := "user://settings.cfg"
+
 var _level_select: CanvasLayer
 
 
@@ -37,6 +45,49 @@ func _ready() -> void:
 			var ev := InputEventKey.new()
 			ev.physical_keycode = key
 			InputMap.action_add_event(action, ev)
+	var cfg := ConfigFile.new()
+	if cfg.load(SETTINGS_PATH) == OK:
+		volume = cfg.get_value("audio", "volume", volume)
+	else:
+		volume = volume  # apply the default
+
+
+## A black screen over everything (even the rain) that outlives scene
+## changes. Cover before changing scene so the empty frame in between (the
+## clear colour and rain) never shows; the next scene calls uncover_screen().
+func cover_screen() -> void:
+	if get_tree().root.has_node("ScreenCover"):
+		return
+	var cover := CanvasLayer.new()
+	cover.name = "ScreenCover"
+	cover.layer = 120
+	var black := ColorRect.new()
+	black.color = Color.BLACK
+	black.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	black.set_anchors_preset(Control.PRESET_FULL_RECT)
+	cover.add_child(black)
+	get_tree().root.add_child(cover)
+
+
+## Takes the cover away once the new scene has drawn (optionally fading it).
+func uncover_screen(fade := 0.0) -> void:
+	var cover := get_tree().root.get_node_or_null("ScreenCover")
+	if cover == null:
+		return
+	cover.name = "ScreenCoverLeaving"  # so a new cover can be made meanwhile
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if fade > 0.0:
+		var t := cover.create_tween()
+		t.tween_property(cover.get_child(0), "color:a", 0.0, fade)
+		await t.finished
+	cover.queue_free()
+
+
+func save_settings() -> void:
+	var cfg := ConfigFile.new()
+	cfg.set_value("audio", "volume", volume)
+	cfg.save(SETTINGS_PATH)
 
 
 func is_last_level() -> bool:
@@ -50,6 +101,7 @@ func next_level() -> void:
 func load_level(index: int) -> void:
 	level_index = index
 	_close_level_select()
+	cover_screen()
 	get_tree().change_scene_to_file(LEVELS[level_index])
 
 

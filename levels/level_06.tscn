@@ -9,8 +9,7 @@
 [ext_resource type="PackedScene" path="res://scenes/props/pressure_plate.tscn" id="plate"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://scenes/props/shimmer.tscn" id="shimmer"]
-[ext_resource type="Texture2D" path="res://art/jacks.png" id="shop"]
-[ext_resource type="Script" path="res://scripts/lamppost.gd" id="lamp"]
+[ext_resource type="Texture2D" path="res://art/painting.png" id="painting"]
 [ext_resource type="Script" path="res://scripts/torch.gd" id="torch"]
 
 [node name="Level06" type="Node2D" unique_id=393392260]
@@ -118,6 +117,7 @@ plate = NodePath("../EchoButton2")
 solid_when_pressed = true
 size = Vector2(96, 24)
 color = Color(0.37, 0.83, 0.96, 1)
+hidden_alpha = 0.45
 
 [node name="EchoButton3" parent="." unique_id=1540090068 instance=ExtResource("plate")]
 position = Vector2(60, 752)
@@ -200,17 +200,24 @@ position = Vector2(664, 800)
 script = ExtResource("torch")
 wall_mounted = true
 
-[node name="Lamppost" type="Node2D" parent="."]
-position = Vector2(300, 240)
-script = ExtResource("lamp")
+[node name="Painting" type="Node2D" parent="."]
+z_index = -1
+position = Vector2(900, 508)
 
-[node name="JacksShop" type="Sprite2D" parent="."]
+[node name="String" type="Line2D" parent="Painting"]
+points = PackedVector2Array(-22, -30, 0, -52, 22, -30)
+width = 2.0
+default_color = Color(0.12, 0.1, 0.09, 1)
+
+[node name="Nail" type="Line2D" parent="Painting"]
+points = PackedVector2Array(-2, -53, 2, -53)
+width = 4.0
+default_color = Color(0.55, 0.55, 0.6, 1)
+
+[node name="Picture" type="Sprite2D" parent="Painting"]
 texture_filter = 1
-position = Vector2(910, 159.6)
-scale = Vector2(0.6, 0.6)
-texture = ExtResource("shop")
-region_enabled = true
-region_rect = Rect2(50, 3, 188, 268)
+scale = Vector2(2, 2)
+texture = ExtResource("painting")
 
 [node name="EchoExit" parent="." unique_id=416485093 instance=ExtResource("exit")]
 position = Vector2(610, 200)

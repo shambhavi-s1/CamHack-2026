@@ -1,17 +1,17 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dc66n8c1ew6gv"]
 
-[ext_resource type="Script" path="res://scripts/pressure_plate.gd" id="1_plate"]
+[ext_resource type="Script" uid="uid://durjdici0uend" path="res://scripts/pressure_plate.gd" id="1_plate"]
 
 [sub_resource type="RectangleShape2D" id="shape"]
 size = Vector2(64, 16)
 
-[node name="PressurePlate" type="Area2D"]
+[node name="PressurePlate" type="Area2D" unique_id=1254319556]
 script = ExtResource("1_plate")
 
-[node name="Shape" type="CollisionShape2D" parent="."]
+[node name="Shape" type="CollisionShape2D" parent="." unique_id=234148288]
 shape = SubResource("shape")
 
-[node name="Visual" type="ColorRect" parent="."]
+[node name="Visual" type="ColorRect" parent="." unique_id=379915882]
 offset_left = -32.0
 offset_top = -8.0
 offset_right = 32.0

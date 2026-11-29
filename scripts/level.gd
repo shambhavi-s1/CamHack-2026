@@ -26,6 +26,9 @@ extends Node2D
 ## Inside: a stone brick wall behind the level instead of the sky, no rain or
 ## lightning flashes, and the storm muffled.
 @export var indoors := false
+## The last level: on finishing, the echo jumps for joy, then the screen fades
+## to black and this scene (the ending) plays instead of the next level.
+@export_file("*.tscn") var ending_scene := ""
 
 var _done := false
 var _fade: ColorRect  # black; fades in at the start, out at the end
@@ -68,6 +71,7 @@ func _ready() -> void:
 
 	_build_background()
 	_build_hud()
+	GameState.uncover_screen()  # our own black fade is in place now
 	create_tween().tween_property(_fade, "color:a", 0.0, FADE_IN)
 
 
@@ -108,10 +112,36 @@ func _all_exits_filled() -> bool:
 func _complete() -> void:
 	_done = true
 	player.set_physics_process(false)
+	if ending_scene != "":
+		await _echo_celebrates()
 	var tween := create_tween()
 	tween.tween_property(_fade, "color:a", 1.0, FADE_OUT)
 	await tween.finished
-	GameState.next_level()
+	if ending_scene != "":
+		# Stay black and silent through the scene change.
+		Weather.silent = true
+		GameState.cover_screen()
+		get_tree().change_scene_to_file(ending_scene)
+	else:
+		GameState.next_level()
+
+
+## The echo (now standing in her door) jumps up and down for joy a few times,
+## in her idle pose, before the screen fades to black.
+func _echo_celebrates() -> void:
+	echo.set_physics_process(false)
+	var sprite: AnimatedSprite2D = echo._sprite
+	CharacterSprites.set_anim(sprite, "idle", 0)
+	sprite.pause()
+	var ground := echo.position.y
+	await get_tree().create_timer(0.3).timeout
+	for i in 3:
+		var t := create_tween()
+		t.tween_property(echo, "position:y", ground - 56.0, 0.24).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		t.tween_property(echo, "position:y", ground, 0.24).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+		t.tween_interval(0.12)
+		await t.finished
+	await get_tree().create_timer(0.3).timeout
 
 
 ## Every pad takes the colour of the wall/platform/lift it controls.

@@ -38,12 +38,23 @@ var _thunder: AudioStreamPlayer
 var _crow: AudioStreamPlayer
 var _next_lightning := 0.0
 
+## Total silence: no rain, no sound, no lightning (the ending's black screen).
+var silent := false:
+	set(v):
+		silent = v
+		if _canvas:
+			_canvas.visible = not v and not indoors
+			_storm.stream_paused = v
+			if v:
+				_thunder.stop()
+				_crow.stop()
+
 ## Set by each level. Indoors: no rain or flashes, and everything is muffled.
 var indoors := false:
 	set(v):
 		indoors = v
 		if _canvas:
-			_canvas.visible = not v
+			_canvas.visible = not v and not silent
 			_storm.volume_db = STORM_DB + (MUFFLE_DB if v else 0.0)
 var _next_crow := 0.0
 
@@ -113,6 +124,8 @@ func lightning(strong := false) -> void:
 
 
 func _process(delta: float) -> void:
+	if silent:
+		return
 	_next_lightning -= delta
 	if _next_lightning <= 0.0:
 		_next_lightning = randf_range(LIGHTNING_GAP.x, LIGHTNING_GAP.y)

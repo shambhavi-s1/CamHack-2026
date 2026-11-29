@@ -67,6 +67,11 @@ const DEFAULT_COLOR := Color("6c6c7a")
 	set(v):
 		echo_only = v
 		_refresh()
+## Opacity while a gate is open (not solid). Raise it to keep a block easy to see.
+@export_range(0.0, 1.0) var hidden_alpha := 0.15:
+	set(v):
+		hidden_alpha = v
+		_refresh()
 
 # Set by Level from the layout around the block (not saved).
 ## Square end instead of a rounded one (where the ground meets water).
@@ -185,7 +190,7 @@ func set_solid(solid: bool) -> void:
 
 func _alpha() -> float:
 	if not _solid:
-		return 0.15
+		return hidden_alpha
 	return 0.35 if echo_only else 1.0
 
 
