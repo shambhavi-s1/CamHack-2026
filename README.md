@@ -1,4 +1,4 @@
-# CamHack-2026
+# CamHack 2026
 ## Inspiration
 
 Ever been craving a 2-player obstacle game, but no one's been around to play? This 'Fireboy and Watergirl'-esque puzzle platformer solves just that problem! 
