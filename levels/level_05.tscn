@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" path="res://scenes/props/pressure_plate.tscn" id="plate"]
 [ext_resource type="PackedScene" path="res://scenes/props/exit_door.tscn" id="exit"]
 [ext_resource type="PackedScene" path="res://scenes/props/elevator.tscn" id="elevator"]
+[ext_resource type="Texture2D" path="res://art/kings.png" id="kings"]
 [node name="Level05" type="Node2D"]
 script = ExtResource("level")
 echo_delay = 5.0
@@ -42,9 +43,10 @@ size = Vector2(320, 24)
 position = Vector2(220, 672)
 
 [node name="PitPlatform" parent="." node_paths=PackedStringArray("plate") instance=ExtResource("gate")]
-position = Vector2(580, 672)
+position = Vector2(580, 692)
 size = Vector2(96, 24)
-color = Color(0.37, 0.83, 0.96, 1)
+color = Color(0.55, 0.34, 0.16, 1)
+look = 3
 plate = NodePath("../PitPlate")
 solid_when_pressed = true
 
@@ -52,9 +54,21 @@ solid_when_pressed = true
 position = Vector2(900, 672)
 colour = Color(0.85, 0.85, 0.9, 1)
 
+[node name="Kings" type="Sprite2D" parent="."]
+z_index = -1
+modulate = Color(0.75, 0.72, 0.9, 0.4)
+texture_filter = 1
+position = Vector2(640, 492)
+scale = Vector2(8, 8)
+texture = ExtResource("kings")
+region_enabled = true
+region_rect = Rect2(9, 2, 44, 54)
+
 [node name="Elevator" parent="." node_paths=PackedStringArray("plate") instance=ExtResource("elevator")]
 position = Vector2(1150, 688)
 plate = NodePath("../LiftPlate")
+color = Color(0.4, 0.4, 0.44, 1)
+look = 1
 travel = 480.0
 speed = 200.0
 return_speed = 500.0

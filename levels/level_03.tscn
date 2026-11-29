@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" path="res://scenes/props/pressure_plate.tscn" id="plate"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://scenes/props/spikes.tscn" id="spikes"]
+[ext_resource type="Script" path="res://scripts/lamppost.gd" id="lamp"]
 
 [node name="Level03" type="Node2D" unique_id=268871897]
 script = ExtResource("level")
@@ -41,6 +42,10 @@ size = Vector2(32, 680)
 
 [node name="Spikes" parent="." instance=ExtResource("spikes")]
 position = Vector2(960, 680)
+
+[node name="Lamppost" type="Node2D" parent="."]
+position = Vector2(1230, 680)
+script = ExtResource("lamp")
 
 [node name="Exit" parent="." unique_id=641424312 instance=ExtResource("exit")]
 position = Vector2(1400, 640)

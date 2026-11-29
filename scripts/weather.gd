@@ -19,6 +19,9 @@ const WIND := 0.22  # sideways drift per unit of fall (slant to the right)
 const COLOUR := Color(0.75, 0.8, 0.95)
 
 const STORM := "res://audio/storm.wav"
+const STORM_DB := -6.0
+## How much quieter everything is indoors.
+const MUFFLE_DB := -16.0
 const CROWS := ["res://audio/crow_1.wav", "res://audio/crow_2.wav"]
 ## Used for both the random storm thunder and the title strike.
 const THUNDER := "res://audio/good_thunder.mp3"
@@ -34,6 +37,14 @@ var _storm: AudioStreamPlayer
 var _thunder: AudioStreamPlayer
 var _crow: AudioStreamPlayer
 var _next_lightning := 0.0
+
+## Set by each level. Indoors: no rain or flashes, and everything is muffled.
+var indoors := false:
+	set(v):
+		indoors = v
+		if _canvas:
+			_canvas.visible = not v
+			_storm.volume_db = STORM_DB + (MUFFLE_DB if v else 0.0)
 var _next_crow := 0.0
 
 
@@ -59,7 +70,7 @@ func _ready() -> void:
 		d["pos"].y = randf() * size.y  # spread the first drops over the screen
 		_drops.append(d)
 
-	_storm = _player(STORM, -6.0)
+	_storm = _player(STORM, STORM_DB)
 	_loop(_storm.stream)
 	_storm.play()
 	_thunder = _player(THUNDER, 0.0)
@@ -78,6 +89,10 @@ func _unhandled_input(event: InputEvent) -> void:
 ## Flash the screen and play thunder. `strong` is a very bright flash with an
 ## immediate crack (used for the title); otherwise thunder follows a moment later.
 func lightning(strong := false) -> void:
+	if indoors:
+		# No flash through stone walls; just a distant, muffled rumble.
+		_play_thunder(randf_range(0.6, 2.2), randf_range(-8.0, -2.0) + MUFFLE_DB, randf_range(0.8, 0.95))
+		return
 	lightning_struck.emit(strong)
 	var t := create_tween()
 	if strong:
@@ -107,7 +122,7 @@ func _process(delta: float) -> void:
 		_next_crow = randf_range(CROW_GAP.x, CROW_GAP.y)
 		_crow.stream = load(CROWS[randi() % CROWS.size()])
 		_crow.pitch_scale = randf_range(0.9, 1.1)
-		_crow.volume_db = randf_range(-14.0, -8.0)  # some crows are further away
+		_crow.volume_db = randf_range(-14.0, -8.0) + (MUFFLE_DB if indoors else 0.0)  # some are further away
 		_crow.play()
 
 	var size := _screen_size()

@@ -7,8 +7,15 @@ extends Control
 ## A level's own background image (Level.background_texture) is drawn on top
 ## of this, so uploaded backgrounds replace it.
 
-## Same navy as the title slide (Intro.CREDITS_BACKGROUND).
+## Navy at the top of the sky gradient.
 const BACKGROUND := Color("1b1c4a")
+## Sky gradient stops, top (0) to bottom (1): navy, purple, then pink.
+const GRADIENT := [
+	[0.0, BACKGROUND],
+	[0.45, Color("3d2a6b")],
+	[0.75, Color("7a3f86")],
+	[1.0, Color("c46a9a")],
+]
 const MOON_POS := Vector2(1010, 120)
 const MOON_RADIUS := 34.0
 const PIXEL := 3.0  # moon and cloud pixel size
@@ -48,7 +55,7 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO, _screen()), BACKGROUND)
+	_draw_gradient()
 	_draw_moon()
 	for c in _clouds:
 		_draw_cloud(c)
@@ -56,6 +63,19 @@ func _draw() -> void:
 		var a := clampf(_bolt_time / 0.18, 0.0, 1.0)
 		draw_polyline(_bolt, Color(0.7, 0.75, 1.0, 0.35 * a), 7.0)
 		draw_polyline(_bolt, Color(1, 1, 1, a), 2.5)
+
+
+## Navy at the top, through purple, to a dusky pink at the horizon.
+func _draw_gradient() -> void:
+	var s := _screen()
+	for i in GRADIENT.size() - 1:
+		var y0: float = GRADIENT[i][0] * s.y
+		var y1: float = GRADIENT[i + 1][0] * s.y
+		var c0: Color = GRADIENT[i][1]
+		var c1: Color = GRADIENT[i + 1][1]
+		draw_polygon(
+			PackedVector2Array([Vector2(0, y0), Vector2(s.x, y0), Vector2(s.x, y1), Vector2(0, y1)]),
+			PackedColorArray([c0, c0, c1, c1]))
 
 
 func _draw_moon() -> void:

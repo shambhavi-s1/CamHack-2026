@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/torch.gd" id="torch"]
 [ext_resource type="Script" path="res://scripts/level.gd" id="level"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://scenes/echo.tscn" id="echo"]
@@ -14,6 +15,8 @@
 [node name="Level07" type="Node2D"]
 script = ExtResource("level")
 echo_delay = 5.5
+stone_blocks = true
+indoors = true
 level_width = 4240
 
 [node name="Geometry" type="Node2D" parent="."]
@@ -31,8 +34,8 @@ position = Vector2(2120, 700)
 size = Vector2(4240, 40)
 
 [node name="StartLedge" parent="Geometry" instance=ExtResource("block")]
-position = Vector2(200, 396)
-size = Vector2(400, 24)
+position = Vector2(220, 396)
+size = Vector2(440, 24)
 
 [node name="StartWall" parent="Geometry" instance=ExtResource("block")]
 position = Vector2(420, 284)
@@ -201,6 +204,30 @@ echo_only = true
 [node name="EchoExit" parent="." instance=ExtResource("exit")]
 position = Vector2(4120, 280)
 activated_by = 2
+
+[node name="Torch1" type="Node2D" parent="."]
+position = Vector2(700, 420)
+script = ExtResource("torch")
+
+[node name="Torch2" type="Node2D" parent="."]
+position = Vector2(1250, 420)
+script = ExtResource("torch")
+
+[node name="Torch3" type="Node2D" parent="."]
+position = Vector2(1950, 420)
+script = ExtResource("torch")
+
+[node name="Torch4" type="Node2D" parent="."]
+position = Vector2(2450, 420)
+script = ExtResource("torch")
+
+[node name="Torch5" type="Node2D" parent="."]
+position = Vector2(3000, 420)
+script = ExtResource("torch")
+
+[node name="Torch6" type="Node2D" parent="."]
+position = Vector2(3500, 420)
+script = ExtResource("torch")
 
 [node name="Player" parent="." instance=ExtResource("player")]
 position = Vector2(100, 360)

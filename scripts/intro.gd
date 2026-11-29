@@ -3,7 +3,6 @@ extends Control
 ## the title (with a lightning strike), then level 1.
 ## Any key, click or jump moves on (after the line has faded in). Esc skips.
 
-const CREDITS_BACKGROUND := Color("1b1c4a")  # navy with a hint of purple, after the fade
 const GLOW := Color(0.6, 0.35, 0.95)  # purple glow around all text
 ## Glow layers behind the text: outline width (px) and opacity, widest and faintest last.
 const GLOW_LAYERS := [[6, 0.06], [14, 0.045], [24, 0.035], [36, 0.025]]
@@ -17,7 +16,7 @@ const TITLE_FONT := preload("res://fonts/Brotheric.otf")
 const SCREENS := [
 	{"style": "story", "text": "Out for a night-time stroll along the Backs, you encounter a shivering, miserable-looking ghost."},
 	{"style": "story", "text": "She explains that she used to live in the King's College bathrooms, until they were flooded and she was washed into the river Cam."},
-	{"style": "story", "text": "The ghost is terrified - she hasn't been outside in 743 years - so vows to stick with you as long you lead her back home."},
+	{"style": "story", "text": "The ghost is terrified - she hasn't been outside in 743 years - so vows to stick with you as long you lead her back home to her favourite sink."},
 	{"style": "story", "text": "Feeling a sudden sense of responsibility for this poor soul, you accept."},
 	{"fade": true},
 	{"style": "credit", "text": "The Magpies present...", "auto": 2.5},
@@ -32,7 +31,7 @@ const STYLES := {
 
 var _index := -1
 var _busy := false  # true while fading, so key presses don't skip half a fade
-var _bg: ColorRect  # covers the sky: clear for the story, then black, then navy
+var _bg: ColorRect  # covers the sky: clear, briefly black between story and credits
 var _label: Label
 var _hint: Label
 
@@ -103,7 +102,8 @@ func _next() -> void:
 		var t := create_tween()
 		t.tween_property(_bg, "color", Color.BLACK, 1.6)
 		t.tween_interval(0.8)
-		t.tween_property(_bg, "color", CREDITS_BACKGROUND, 1.2)
+		# Back to clear: the same sky as everywhere else behind the credits and title.
+		t.tween_property(_bg, "color", Color(0, 0, 0, 0), 1.2)
 		await t.finished
 		_next()
 		return

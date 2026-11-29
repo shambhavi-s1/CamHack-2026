@@ -9,13 +9,18 @@
 [ext_resource type="PackedScene" path="res://scenes/props/pressure_plate.tscn" id="plate"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://scenes/props/shimmer.tscn" id="shimmer"]
-[ext_resource type="Texture2D" path="res://art/gelato_shop.png" id="shop"]
+[ext_resource type="Texture2D" path="res://art/jacks.png" id="shop"]
+[ext_resource type="Script" path="res://scripts/lamppost.gd" id="lamp"]
+[ext_resource type="Script" path="res://scripts/torch.gd" id="torch"]
 
 [node name="Level06" type="Node2D" unique_id=393392260]
 script = ExtResource("level")
 echo_delay = 3.0
 level_height = 1440
 start_mirrored = true
+stone_blocks = true
+stone_darken = 0.3
+indoors = true
 
 [node name="Geometry" type="Node2D" parent="." unique_id=1441273520]
 
@@ -140,10 +145,72 @@ echo_only = true
 position = Vector2(640, 1302)
 size = Vector2(16, 196)
 
-[node name="GelatoShop" type="Sprite2D" parent="."]
+[node name="Torch1" type="Node2D" parent="."]
+position = Vector2(0, 1240)
+script = ExtResource("torch")
+wall_mounted = true
+
+[node name="Torch2" type="Node2D" parent="."]
+position = Vector2(1280, 1240)
+script = ExtResource("torch")
+wall_mounted = true
+flip = true
+
+[node name="Torch3" type="Node2D" parent="."]
+position = Vector2(0, 640)
+script = ExtResource("torch")
+wall_mounted = true
+
+[node name="Torch4" type="Node2D" parent="."]
+position = Vector2(1280, 640)
+script = ExtResource("torch")
+wall_mounted = true
+flip = true
+
+[node name="Torch5" type="Node2D" parent="."]
+position = Vector2(616, 1130)
+script = ExtResource("torch")
+wall_mounted = true
+flip = true
+
+[node name="Torch6" type="Node2D" parent="."]
+position = Vector2(664, 1130)
+script = ExtResource("torch")
+wall_mounted = true
+
+[node name="Torch7" type="Node2D" parent="."]
+position = Vector2(616, 560)
+script = ExtResource("torch")
+wall_mounted = true
+flip = true
+
+[node name="Torch8" type="Node2D" parent="."]
+position = Vector2(664, 560)
+script = ExtResource("torch")
+wall_mounted = true
+
+[node name="Torch9" type="Node2D" parent="."]
+position = Vector2(616, 800)
+script = ExtResource("torch")
+wall_mounted = true
+flip = true
+
+[node name="Torch10" type="Node2D" parent="."]
+position = Vector2(664, 800)
+script = ExtResource("torch")
+wall_mounted = true
+
+[node name="Lamppost" type="Node2D" parent="."]
+position = Vector2(300, 240)
+script = ExtResource("lamp")
+
+[node name="JacksShop" type="Sprite2D" parent="."]
 texture_filter = 1
-position = Vector2(840, 125.5)
+position = Vector2(910, 159.6)
+scale = Vector2(0.6, 0.6)
 texture = ExtResource("shop")
+region_enabled = true
+region_rect = Rect2(50, 3, 188, 268)
 
 [node name="EchoExit" parent="." unique_id=416485093 instance=ExtResource("exit")]
 position = Vector2(610, 200)

@@ -46,44 +46,49 @@ position = Vector2(500, 680)
 position = Vector2(750, 680)
 
 [node name="EchoPlatform1" parent="." unique_id=614777148 node_paths=PackedStringArray("plate") instance=ExtResource("gate")]
-position = Vector2(1000, 640)
+position = Vector2(1000, 692)
+look = 3
 collision_mask = 0
 plate = NodePath("../Plate")
 solid_when_pressed = true
 size = Vector2(96, 24)
-color = Color(0.37, 0.83, 0.96, 1)
+color = Color(0.55, 0.34, 0.16, 1)
 
 [node name="EchoPlatform2" parent="." unique_id=533478815 node_paths=PackedStringArray("plate") instance=ExtResource("gate")]
-position = Vector2(1200, 640)
+position = Vector2(1200, 692)
+look = 3
 collision_mask = 0
 plate = NodePath("../Plate")
 solid_when_pressed = true
 size = Vector2(96, 24)
-color = Color(0.37, 0.83, 0.96, 1)
+color = Color(0.55, 0.34, 0.16, 1)
 
 [node name="EchoPlatform3" parent="." unique_id=1462826175 node_paths=PackedStringArray("plate") instance=ExtResource("gate")]
-position = Vector2(1400, 640)
+position = Vector2(1400, 692)
+look = 3
 collision_mask = 0
 plate = NodePath("../Plate")
 solid_when_pressed = true
 size = Vector2(96, 24)
-color = Color(0.37, 0.83, 0.96, 1)
+color = Color(0.55, 0.34, 0.16, 1)
 
 [node name="EchoPlatform4" parent="." unique_id=897012520 node_paths=PackedStringArray("plate") instance=ExtResource("gate")]
-position = Vector2(1600, 640)
+position = Vector2(1600, 692)
+look = 3
 collision_mask = 0
 plate = NodePath("../Plate")
 solid_when_pressed = true
 size = Vector2(96, 24)
-color = Color(0.37, 0.83, 0.96, 1)
+color = Color(0.55, 0.34, 0.16, 1)
 
 [node name="EchoPlatform5" parent="." unique_id=1391092216 node_paths=PackedStringArray("plate") instance=ExtResource("gate")]
-position = Vector2(1800, 640)
+position = Vector2(1800, 692)
+look = 3
 collision_mask = 0
 plate = NodePath("../Plate")
 solid_when_pressed = true
 size = Vector2(96, 24)
-color = Color(0.37, 0.83, 0.96, 1)
+color = Color(0.55, 0.34, 0.16, 1)
 
 [node name="GreenPad" parent="." instance=ExtResource("plate")]
 position = Vector2(2150, 672)

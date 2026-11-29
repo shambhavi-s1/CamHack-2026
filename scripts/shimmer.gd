@@ -11,7 +11,7 @@ var _t := 0.0
 
 func _ready() -> void:
 	super()
-	_rect.visible = false  # all drawing is done in _draw
+	_art.visible = false  # all drawing is done in _draw
 
 
 func _process(delta: float) -> void:

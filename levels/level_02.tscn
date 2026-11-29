@@ -26,6 +26,7 @@ size = Vector2(300, 40)
 position = Vector2(260, 656)
 collision_mask = 0
 size = Vector2(64, 48)
+look = 2
 
 [node name="Platform" parent="Geometry" unique_id=2073838048 instance=ExtResource("block")]
 position = Vector2(700, 580)

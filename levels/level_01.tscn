@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://bfvr65g7okmo5" path="res://scripts/level.gd" id="level"]
 [ext_resource type="PackedScene" uid="uid://b22uoky8i0si4" path="res://scenes/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://scenes/props/spikes.tscn" id="spikes"]
+[ext_resource type="Script" path="res://scripts/lamppost.gd" id="lamp"]
 
 [node name="Level01" type="Node2D" unique_id=1562919847]
 script = ExtResource("level")
@@ -28,10 +29,14 @@ position = Vector2(1300, 360)
 collision_mask = 0
 size = Vector2(40, 720)
 
+[node name="Lamppost" type="Node2D" parent="."]
+position = Vector2(470, 680)
+script = ExtResource("lamp")
+
 [node name="Spikes" parent="." unique_id=457879883 instance=ExtResource("spikes")]
 texture_filter = 1
 texture_repeat = 2
-position = Vector2(640, 680)
+position = Vector2(800, 680)
 collision_layer = 0
 collision_mask = 2
 
